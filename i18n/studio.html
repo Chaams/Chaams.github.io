@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio : IA, QA et jeu vidéo | Mohamed Chamseddine Douici</title>
+<meta name="description" content="Des plans 3D rendus dans Blender, animés en local avec ComfyUI, puis contrôlés automatiquement. Vidéos, mesures et limites.">
+<!--alternates-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/studio/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header>
+  <nav class="wrap" aria-label="Navigation principale">
+    <a class="logo" href="/"><i></i>chamseddine.douici</a>
+    <ul id="links">
+      <li><a href="/">Portfolio</a></li>
+      <li><a href="#shots">Plans</a></li>
+      <li><a href="#measure">Mesures</a></li>
+      <li><a href="#chain">Chaîne</a></li>
+      <li><a href="#work">Projets</a></li>
+    </ul>
+    <div class="tools">
+      <!--langs-->
+      <button class="icon-btn" id="theme" aria-label="Changer de thème">◐</button>
+      <button class="icon-btn" id="menu" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="stage" id="top">
+  <div class="wrap">
+    <div>
+      <h1>L'IA génère le plan. Je <em>vérifie</em> s'il est utilisable.</h1>
+      <p class="lead">Des objets de jeu modélisés dans Blender, animés en local avec ComfyUI, puis contrôlés par un outil que j'ai écrit et mesuré.</p>
+      <div class="cta"><a class="btn primary" href="#shots">Voir les plans →</a><a class="btn" data-repo="ai-shot-qa" href="#" target="_blank" rel="noopener">Le code ↗</a></div>
+    </div>
+    <div class="turn">
+      <video id="turn" src="/studio/media/barrel-drag.mp4" poster="/studio/media/barrel-drag.jpg" muted playsinline preload="auto" width="960" height="540" aria-hidden="true"></video>
+      <label><span>Tournez le baril</span><input id="angle" type="range" min="0" max="95" value="0" data-ltr></label>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2 class="rv">Six plans, deux <em>avis</em>.</h2>
+    <p class="lead rv">Celui de l'outil et celui de l'œil. Ils ne sont pas toujours d'accord, et c'est la partie intéressante.</p>
+    <div class="shots">
+      <article class="shot wide rv"><video src="/studio/media/crate_s3.mp4" poster="/studio/media/crate_s3.jpg" muted loop playsinline controls preload="none" aria-label="Caisse générée, plan 3"></video><div><h3>La caisse qui s'élargit</h3><dl><div><dt>Outil</dt><dd class="ok">Accepté</dd></div><div><dt>Œil</dt><dd class="ko">Rejeté</dd></div></dl><p>La caisse double presque de largeur et gagne une étiquette au texte illisible. Aucun contrôle ne le voit : l'outil ne mesure pas encore les déformations.</p><small data-ltr>ComfyUI · LTX-Video 2B · seed 3</small></div></article>
+      <article class="shot rv"><video src="/studio/media/boom_s1.mp4" poster="/studio/media/boom_s1.jpg" muted loop playsinline controls preload="none" aria-label="Baril en feu, plan 1"></video><div><h3>L'explosion sans explosion</h3><dl><div><dt>Outil</dt><dd class="ko">Rejeté</dd></div><div><dt>Œil</dt><dd class="ko">Rejeté</dd></div></dl><p>Le prompt demandait de faire exploser le baril : il ressort entier. L'outil le rejette pour une autre raison, la palette, conservée à 22 % seulement.</p><small data-ltr>ComfyUI · LTX-Video 2B · seed 1</small></div></article>
+      <article class="shot rv"><video src="/studio/media/barrel_s1.mp4" poster="/studio/media/barrel_s1.jpg" muted loop playsinline controls preload="none" aria-label="Baril généré, plan 1"></video><div><h3>Le travelling avant</h3><dl><div><dt>Outil</dt><dd class="ok">Accepté</dd></div><div><dt>Œil</dt><dd class="ok">Accepté</dd></div></dl><p>La caméra avance comme demandé, la forme et la rouille tiennent.</p><small data-ltr>ComfyUI · LTX-Video 2B · seed 1</small></div></article>
+      <article class="shot rv"><video src="/studio/media/crate_s1.mp4" poster="/studio/media/crate_s1.jpg" muted loop playsinline controls preload="none" aria-label="Caisse générée, plan 1"></video><div><h3>La caméra qui recule</h3><dl><div><dt>Outil</dt><dd class="ok">Accepté</dd></div><div><dt>Œil</dt><dd class="so">À refaire</dd></div></dl><p>La caisse reste stable, mais la caméra recule au lieu de tourner autour.</p><small data-ltr>ComfyUI · LTX-Video 2B · seed 1</small></div></article>
+      <article class="shot rv"><video src="/studio/media/barrel-turn.mp4" poster="/studio/media/barrel-turn.jpg" muted loop playsinline controls preload="none" aria-label="Baril rendu dans Blender"></video><div><h3>Baril, rendu Blender</h3><dl><div><dt>Outil</dt><dd class="ok">Accepté</dd></div><div><dt>Œil</dt><dd class="ok">Accepté</dd></div></dl><p>Plan témoin, sans IA. La boucle est vérifiée aussi.</p><small data-ltr>Blender 4.1 · EEVEE · 96 frames</small></div></article>
+      <article class="shot wide rv"><video src="/studio/media/crate-turn.mp4" poster="/studio/media/crate-turn.jpg" muted loop playsinline controls preload="none" aria-label="Caisse rendue dans Blender"></video><div><h3>Caisse, rendu Blender</h3><dl><div><dt>Outil</dt><dd class="ok">Accepté</dd></div><div><dt>Œil</dt><dd class="ok">Accepté</dd></div></dl><p>Second plan témoin, construit par script comme le premier.</p><small data-ltr>Blender 4.1 · EEVEE · 96 frames</small></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="measure">
+  <div class="wrap measure">
+    <div>
+      <h2 class="rv">Jusqu'où l'outil <em>voit</em>.</h2>
+      <p class="lead rv">J'abîme dix plans exprès, je les réencode, et je compte ce que l'outil retrouve. 167 défauts visibles, puis 167 beaucoup plus discrets.</p>
+      <p class="source rv">J'ai écrit les contrôles et les défauts : la colonne « visibles » prouve que l'outil fonctionne, la colonne « discrets » montre sa limite. Une image noire n'a pas de version discrète.</p>
+    </div>
+    <div class="tablewrap rv"><table>
+      <thead><tr><th scope="col">Défaut</th><th scope="col">Visibles</th><th scope="col">Discrets</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Images noires</th><td style="--v:100%">100 %</td><td style="--v:100%">100 %</td></tr>
+        <tr><th scope="row">Couleurs changées</th><td style="--v:100%">100 %</td><td style="--v:100%">100 %</td></tr>
+        <tr><th scope="row">Saut d'image</th><td style="--v:100%">100 %</td><td style="--v:52.5%">53 %</td></tr>
+        <tr><th scope="row">Flash</th><td style="--v:100%">100 %</td><td style="--v:47.5%">48 %</td></tr>
+        <tr><th scope="row">Image figée</th><td style="--v:100%">100 %</td><td style="--v:30%">30 %</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td style="--v:100%">100 %</td><td style="--v:59.3%">59 %</td></tr></tfoot>
+    </table></div>
+  </div>
+</section>
+
+<section id="chain">
+  <div class="wrap">
+    <h2 class="rv">Du modèle 3D au <em>moteur</em>.</h2>
+    <p class="lead rv">Ce qui a vraiment tourné, et ce qui reste à faire.</p>
+    <ol class="chain rv">
+      <li><h3>Blender</h3><p>Modèle, matériaux et lumière écrits en Python, rendu sans interface.</p><span class="ok">● Exécuté</span></li>
+      <li><h3>ComfyUI</h3><p>LTX-Video 2B en local : 12 à 25 s par plan de 4 s sur une RTX 4070 portable.</p><span class="ok">● Exécuté</span></li>
+      <li><h3>Contrôle</h3><p>Huit contrôles et un rapport JUnit, lu par mon outil de décision GO / NO-GO.</p><span class="ok">● Exécuté</span></li>
+      <li><h3>Unreal Engine</h3><p>L'import des modèles 3D existe dans un autre projet. Celui des vidéos n'est pas écrit.</p><span class="part">● À relier</span></li>
+      <li><h3>Seedance</h3><p>Service payant, pas encore essayé. L'outil accepte déjà n'importe quel MP4.</p><span class="part">● Non testé</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap work">
+    <div class="rv">
+      <h2>IA et <em>QA</em></h2>
+      <ul class="list">
+        <li><a data-repo="qistas" href="#" target="_blank" rel="noopener">qistas ↗</a><span>quality gate des chatbots arabes</span></li>
+        <li><a data-repo="multi-agent-langgraph-mcp" href="#" target="_blank" rel="noopener">multi-agent-langgraph-mcp ↗</a><span>agents qui planifient, génèrent et analysent les tests</span></li>
+        <li><a data-repo="qa-automation-framework" href="#" target="_blank" rel="noopener">qa-automation-framework ↗</a><span>E2E, API, Kafka et charge</span></li>
+        <li><a data-repo="release-readiness-gate" href="#" target="_blank" rel="noopener">release-readiness-gate ↗</a><span>décision GO / NO-GO avec preuves</span></li>
+        <li><a data-repo="test-impact-analysis" href="#" target="_blank" rel="noopener">test-impact-analysis ↗</a><span>sélection des tests, risque mesuré</span></li>
+        <li><a data-repo="clinical-edit-checks" href="#" target="_blank" rel="noopener">clinical-edit-checks ↗</a><span>contrôles de saisie, données synthétiques</span></li>
+      </ul>
+    </div>
+    <div class="rv">
+      <h2>Jeu vidéo et <em>3D</em></h2>
+      <ul class="list">
+        <li><a data-repo="ai-shot-qa" href="#" target="_blank" rel="noopener">ai-shot-qa ↗</a><span>contrôle des plans de cette page</span></li>
+        <li><a data-repo="ai-gamedev-orchestrator" href="#" target="_blank" rel="noopener">ai-gamedev-orchestrator ↗</a><span>du brief à l'import dans Unreal</span></li>
+        <li><a data-repo="blender-mcp-pipeline" href="#" target="_blank" rel="noopener">blender-mcp-pipeline ↗</a><span>Blender piloté par MCP</span></li>
+        <li><a data-repo="game-asset-validator" href="#" target="_blank" rel="noopener">game-asset-validator ↗</a><span>nommage, triangles, UV, textures</span></li>
+        <li><a data-repo="unreal-mcp-bridge" href="#" target="_blank" rel="noopener">unreal-mcp-bridge ↗</a><span>import FBX et tests Unreal</span></li>
+        <li><a data-repo="unreal-gameplay-automation" href="#" target="_blank" rel="noopener">unreal-gameplay-automation ↗</a><span>composant C++ et ses tests</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Un jeu ou une IA à <em>tester</em> ?</h2>
+    <div class="cta"><a class="btn primary" href="mailto:douici.chamsdin@gmail.com">✉ douici.chamsdin@gmail.com</a><a class="btn" href="/#journey">Mon parcours</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="y"></span> Mohamed Chamseddine Douici</span><a href="/">Retour au portfolio</a></div></footer>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const root=document.documentElement;
+$('#y').textContent=new Date().getFullYear();
+$$('[data-repo]').forEach(a=>a.href=`https://github.com/Chaams/${a.dataset.repo}`);
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+$('#theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+$('#menu').onclick=e=>{const o=$('#links').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+$$('#links a').forEach(a=>a.onclick=()=>{$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)});
+
+/* turn the barrel: the slider (keyboard too) or a drag on the picture */
+const turn=$('#turn'),angle=$('#angle'),FRAMES=96;
+const show=()=>{turn.currentTime=(+angle.value+.5)/24};
+angle.oninput=show;
+let from=null;
+turn.onpointerdown=e=>{from=[e.clientX,+angle.value];turn.setPointerCapture(e.pointerId)};
+turn.onpointermove=e=>{if(!from)return;const step=Math.round((e.clientX-from[0])/turn.clientWidth*FRAMES);angle.value=((from[1]+step)%FRAMES+FRAMES)%FRAMES;show()};
+turn.onpointerup=turn.onpointercancel=()=>from=null;
+
+/* one video at a time */
+const shots=$$('.shot video');
+shots.forEach(v=>v.onplay=()=>shots.forEach(o=>o!==v&&o.pause()));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

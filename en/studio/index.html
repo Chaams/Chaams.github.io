@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio: AI, QA and video games | Mohamed Chamseddine Douici</title>
+<meta name="description" content="3D shots rendered in Blender, animated locally with ComfyUI, then checked automatically. Videos, figures and limits.">
+<link rel="alternate" hreflang="fr" href="https://chaams.github.io/studio/">
+<link rel="alternate" hreflang="en" href="https://chaams.github.io/en/studio/">
+<link rel="alternate" hreflang="ar" href="https://chaams.github.io/ar/studio/">
+<link rel="alternate" hreflang="x-default" href="https://chaams.github.io/studio/">
+<link rel="canonical" href="https://chaams.github.io/en/studio/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/studio/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="logo" href="/en/"><i></i>chamseddine.douici</a>
+    <ul id="links">
+      <li><a href="/en/">Portfolio</a></li>
+      <li><a href="#shots">Shots</a></li>
+      <li><a href="#measure">Figures</a></li>
+      <li><a href="#chain">Chain</a></li>
+      <li><a href="#work">Projects</a></li>
+    </ul>
+    <div class="tools">
+      <div class="langs"><a href="/studio/" lang="fr" hreflang="fr" aria-label="Français">FR</a><a href="/en/studio/" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="/ar/studio/" lang="ar" hreflang="ar" aria-label="العربية">ع</a></div>
+      <button class="icon-btn" id="theme" aria-label="Change theme">◐</button>
+      <button class="icon-btn" id="menu" aria-label="Open the menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="stage" id="top">
+  <div class="wrap">
+    <div>
+      <h1>AI generates the shot. I <em>check</em> whether it can be used.</h1>
+      <p class="lead">Game props modelled in Blender, animated locally with ComfyUI, then checked by a tool I wrote and measured.</p>
+      <div class="cta"><a class="btn primary" href="#shots">See the shots →</a><a class="btn" data-repo="ai-shot-qa" href="#" target="_blank" rel="noopener">The code ↗</a></div>
+    </div>
+    <div class="turn">
+      <video id="turn" src="/studio/media/barrel-drag.mp4" poster="/studio/media/barrel-drag.jpg" muted playsinline preload="auto" width="960" height="540" aria-hidden="true"></video>
+      <label><span>Turn the barrel</span><input id="angle" type="range" min="0" max="95" value="0" data-ltr></label>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2 class="rv">Six shots, two <em>opinions</em>.</h2>
+    <p class="lead rv">The tool's and the eye's. They do not always agree, and that is the interesting part.</p>
+    <div class="shots">
+      <article class="shot wide rv"><video src="/studio/media/crate_s3.mp4" poster="/studio/media/crate_s3.jpg" muted loop playsinline controls preload="none" aria-label="Generated crate, shot 3"></video><div><h3>The crate that gets wider</h3><dl><div><dt>Tool</dt><dd class="ok">Accepted</dd></div><div><dt>Eye</dt><dd class="ko">Rejected</dd></div></dl><p>The crate almost doubles in width and gains a label with unreadable text. No check sees it: the tool does not measure deformation yet.</p><small data-ltr>ComfyUI · LTX-Video 2B · seed 3</small></div></article>
+      <article class="shot rv"><video src="/studio/media/boom_s1.mp4" poster="/studio/media/boom_s1.jpg" muted loop playsinline controls preload="none" aria-label="Barrel on fire, shot 1"></video><div><h3>The explosion that never explodes</h3><dl><div><dt>Tool</dt><dd class="ko">Rejected</dd></div><div><dt>Eye</dt><dd class="ko">Rejected</dd></div></dl><p>The prompt asked for the barrel to explode: it comes out whole. The tool rejects the shot for another reason, the palette, of which only 22% is kept.</p><small data-ltr>ComfyUI · LTX-Video 2B · seed 1</small></div></article>
+      <article class="shot rv"><video src="/studio/media/barrel_s1.mp4" poster="/studio/media/barrel_s1.jpg" muted loop playsinline controls preload="none" aria-label="Generated barrel, shot 1"></video><div><h3>The push-in</h3><dl><div><dt>Tool</dt><dd class="ok">Accepted</dd></div><div><dt>Eye</dt><dd class="ok">Accepted</dd></div></dl><p>The camera moves in as asked; the shape and the rust hold.</p><small data-ltr>ComfyUI · LTX-Video 2B · seed 1</small></div></article>
+      <article class="shot rv"><video src="/studio/media/crate_s1.mp4" poster="/studio/media/crate_s1.jpg" muted loop playsinline controls preload="none" aria-label="Generated crate, shot 1"></video><div><h3>The camera that backs away</h3><dl><div><dt>Tool</dt><dd class="ok">Accepted</dd></div><div><dt>Eye</dt><dd class="so">Redo</dd></div></dl><p>The crate stays stable, but the camera backs away instead of orbiting.</p><small data-ltr>ComfyUI · LTX-Video 2B · seed 1</small></div></article>
+      <article class="shot rv"><video src="/studio/media/barrel-turn.mp4" poster="/studio/media/barrel-turn.jpg" muted loop playsinline controls preload="none" aria-label="Barrel rendered in Blender"></video><div><h3>Barrel, Blender render</h3><dl><div><dt>Tool</dt><dd class="ok">Accepted</dd></div><div><dt>Eye</dt><dd class="ok">Accepted</dd></div></dl><p>Control shot, no AI. The loop is checked too.</p><small data-ltr>Blender 4.1 · EEVEE · 96 frames</small></div></article>
+      <article class="shot wide rv"><video src="/studio/media/crate-turn.mp4" poster="/studio/media/crate-turn.jpg" muted loop playsinline controls preload="none" aria-label="Crate rendered in Blender"></video><div><h3>Crate, Blender render</h3><dl><div><dt>Tool</dt><dd class="ok">Accepted</dd></div><div><dt>Eye</dt><dd class="ok">Accepted</dd></div></dl><p>Second control shot, built by script like the first.</p><small data-ltr>Blender 4.1 · EEVEE · 96 frames</small></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="measure">
+  <div class="wrap measure">
+    <div>
+      <h2 class="rv">How far the tool <em>sees</em>.</h2>
+      <p class="lead rv">I damage ten shots on purpose, encode them again, and count what the tool finds. 167 visible defects, then 167 much subtler ones.</p>
+      <p class="source rv">I wrote both the checks and the defects: the "visible" column proves that the tool works, the "subtle" column shows its limit. A black frame has no subtle version.</p>
+    </div>
+    <div class="tablewrap rv"><table>
+      <thead><tr><th scope="col">Defect</th><th scope="col">Visible</th><th scope="col">Subtle</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Black frames</th><td style="--v:100%">100%</td><td style="--v:100%">100%</td></tr>
+        <tr><th scope="row">Changed colours</th><td style="--v:100%">100%</td><td style="--v:100%">100%</td></tr>
+        <tr><th scope="row">Jump</th><td style="--v:100%">100%</td><td style="--v:52.5%">53%</td></tr>
+        <tr><th scope="row">Flash</th><td style="--v:100%">100%</td><td style="--v:47.5%">48%</td></tr>
+        <tr><th scope="row">Frozen frames</th><td style="--v:100%">100%</td><td style="--v:30%">30%</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td style="--v:100%">100%</td><td style="--v:59.3%">59%</td></tr></tfoot>
+    </table></div>
+  </div>
+</section>
+
+<section id="chain">
+  <div class="wrap">
+    <h2 class="rv">From the 3D model to the <em>engine</em>.</h2>
+    <p class="lead rv">What really ran, and what is left to do.</p>
+    <ol class="chain rv">
+      <li><h3>Blender</h3><p>Model, materials and light written in Python, rendered headless.</p><span class="ok">● Run</span></li>
+      <li><h3>ComfyUI</h3><p>LTX-Video 2B running locally: 12 to 25 s per 4 s shot on a laptop RTX 4070.</p><span class="ok">● Run</span></li>
+      <li><h3>Checks</h3><p>Eight checks and a JUnit report, read by my GO / NO-GO decision tool.</p><span class="ok">● Run</span></li>
+      <li><h3>Unreal Engine</h3><p>Importing 3D models exists in another project. Importing videos is not written.</p><span class="part">● To be linked</span></li>
+      <li><h3>Seedance</h3><p>Paid service, not tried yet. The tool already accepts any MP4.</p><span class="part">● Not tested</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap work">
+    <div class="rv">
+      <h2>AI and <em>QA</em></h2>
+      <ul class="list">
+        <li><a data-repo="qistas" href="#" target="_blank" rel="noopener">qistas ↗</a><span>quality gate for Arabic chatbots</span></li>
+        <li><a data-repo="multi-agent-langgraph-mcp" href="#" target="_blank" rel="noopener">multi-agent-langgraph-mcp ↗</a><span>agents that plan, generate and analyse tests</span></li>
+        <li><a data-repo="qa-automation-framework" href="#" target="_blank" rel="noopener">qa-automation-framework ↗</a><span>E2E, API, Kafka and load</span></li>
+        <li><a data-repo="release-readiness-gate" href="#" target="_blank" rel="noopener">release-readiness-gate ↗</a><span>GO / NO-GO decision with evidence</span></li>
+        <li><a data-repo="test-impact-analysis" href="#" target="_blank" rel="noopener">test-impact-analysis ↗</a><span>test selection, measured risk</span></li>
+        <li><a data-repo="clinical-edit-checks" href="#" target="_blank" rel="noopener">clinical-edit-checks ↗</a><span>edit checks, synthetic data</span></li>
+      </ul>
+    </div>
+    <div class="rv">
+      <h2>Video games and <em>3D</em></h2>
+      <ul class="list">
+        <li><a data-repo="ai-shot-qa" href="#" target="_blank" rel="noopener">ai-shot-qa ↗</a><span>checks the shots on this page</span></li>
+        <li><a data-repo="ai-gamedev-orchestrator" href="#" target="_blank" rel="noopener">ai-gamedev-orchestrator ↗</a><span>from the brief to the Unreal import</span></li>
+        <li><a data-repo="blender-mcp-pipeline" href="#" target="_blank" rel="noopener">blender-mcp-pipeline ↗</a><span>Blender driven by MCP</span></li>
+        <li><a data-repo="game-asset-validator" href="#" target="_blank" rel="noopener">game-asset-validator ↗</a><span>naming, triangles, UVs, textures</span></li>
+        <li><a data-repo="unreal-mcp-bridge" href="#" target="_blank" rel="noopener">unreal-mcp-bridge ↗</a><span>FBX import and Unreal tests</span></li>
+        <li><a data-repo="unreal-gameplay-automation" href="#" target="_blank" rel="noopener">unreal-gameplay-automation ↗</a><span>C++ component and its tests</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>A game or an AI to <em>test</em>?</h2>
+    <div class="cta"><a class="btn primary" href="mailto:douici.chamsdin@gmail.com">✉ douici.chamsdin@gmail.com</a><a class="btn" href="/en/#journey">My experience</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="y"></span> Mohamed Chamseddine Douici</span><a href="/en/">Back to the portfolio</a></div></footer>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const root=document.documentElement;
+$('#y').textContent=new Date().getFullYear();
+$$('[data-repo]').forEach(a=>a.href=`https://github.com/Chaams/${a.dataset.repo}`);
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+$('#theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+$('#menu').onclick=e=>{const o=$('#links').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+$$('#links a').forEach(a=>a.onclick=()=>{$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)});
+
+/* turn the barrel: the slider (keyboard too) or a drag on the picture */
+const turn=$('#turn'),angle=$('#angle'),FRAMES=96;
+const show=()=>{turn.currentTime=(+angle.value+.5)/24};
+angle.oninput=show;
+let from=null;
+turn.onpointerdown=e=>{from=[e.clientX,+angle.value];turn.setPointerCapture(e.pointerId)};
+turn.onpointermove=e=>{if(!from)return;const step=Math.round((e.clientX-from[0])/turn.clientWidth*FRAMES);angle.value=((from[1]+step)%FRAMES+FRAMES)%FRAMES;show()};
+turn.onpointerup=turn.onpointercancel=()=>from=null;
+
+/* one video at a time */
+const shots=$$('.shot video');
+shots.forEach(v=>v.onplay=()=>shots.forEach(o=>o!==v&&o.pause()));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
