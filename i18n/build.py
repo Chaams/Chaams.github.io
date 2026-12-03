@@ -68,10 +68,10 @@ def translate(html, lang, table, used):
             token = lookup(token, optional=free)
             if lang != "fr":
                 token = re.sub(r"(?<=\d)\s%", "%", token)
-            if lang == "ar":  # keep the + after the C, and NO-GO on one line
+            if lang == "ar":  # keep the + after the C
                 token = token.replace("C++", "C++&lrm;")
-                if not free:
-                    token = token.replace("NO-GO", '<span style="white-space:nowrap">NO-GO</span>')
+            if not free:  # on one line
+                token = token.replace("NO-GO", '<span style="white-space:nowrap">NO-GO</span>')
         if lang != "fr":
             token = re.sub(r'data-s="\s%"', 'data-s="%"', token)
         output.append(token)

@@ -167,7 +167,7 @@ g.add_edge(START, <span class="s">"planner"</span>)  <span class="c"># ... -> an
 <g class="lane"><path class="wire" d="M128 120H136M264 120L276 68M264 120L276 188"/>
 <g data-ltr><g class="node"><rect x="6" y="102" width="122" height="36" rx="8"/><text x="67" y="124">orders.created</text></g><g class="node"><rect x="136" y="102" width="128" height="36" rx="8"/><text x="200" y="124">invoice-service</text></g><g class="node"><rect x="272" y="50" width="124" height="36" rx="8"/><text x="334" y="72">invoices.issued</text></g><g class="node"><rect x="272" y="170" width="124" height="36" rx="8"/><text x="334" y="192">orders.dlq</text></g></g></g>
 <g data-ltr><g class="msg"><rect x="-27" y="-3" width="54" height="24" rx="6"/><text y="14">42.00</text></g><g class="msg"><rect x="-27" y="-3" width="54" height="24" rx="6"/><text y="14">1.00</text></g><g class="msg"><rect x="-27" y="-3" width="54" height="24" rx="6"/><text y="14">1.00</text></g><g class="msg bad"><rect x="-38" y="-3" width="76" height="24" rx="6"/><text y="14">{not json</text></g><g class="msg"><rect x="-27" y="-3" width="54" height="24" rx="6"/><text y="14">5.00</text></g></g>
-<text class="t warn dup" x="200" y="205">déjà facturé, ignoré</text>
+<text class="t warn dup" x="200" y="230">déjà facturé, ignoré</text>
 <g class="check"><text class="t good" x="200" y="100">✔ une commande, une facture</text></g><g class="check"><text class="t good" x="200" y="136">✔ un doublon ne refacture pas</text></g><g class="check"><text class="t good" x="200" y="172">✔ une erreur ne bloque pas la suite</text></g>
 </svg>
 <div class="ctl"></div>
@@ -222,7 +222,7 @@ TestTrue(<span class="s">"le personnage est mort"</span>, Health-&gt;IsDead());<
     </article>
 
     <article class="proj rv">
-      <div><span class="n">PROJET 05 · DÉCISION DE RELEASE</span><h3>GO ou NO-GO, avec les preuves</h3><p>Une décision de mise en production tirée des rapports JUnit, des exigences et des défauts ouverts dans GitHub Issues. Une exigence sans test réussi ne compte pas comme verte, un résultat trop ancien non plus, et chaque dérogation porte un nom et une date d'expiration.</p><p>Essayé sur un rapport de CI de mon framework QA : tous les tests exécutés réussissent, et la réponse est NO-GO. Les tests Kafka tournent dans un autre job qui n'exporte pas son rapport, donc rien n'y prouve la facturation.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>JUnit</span><span>GitHub Action</span><span>Traçabilité</span></div><a class="more" data-repo="release-readiness-gate" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
+      <div><span class="n">PROJET 05 · DÉCISION DE RELEASE</span><h3>GO ou <span style="white-space:nowrap">NO-GO</span>, avec les preuves</h3><p>Une décision de mise en production tirée des rapports JUnit, des exigences et des défauts ouverts dans GitHub Issues. Une exigence sans test réussi ne compte pas comme verte, un résultat trop ancien non plus, et chaque dérogation porte un nom et une date d'expiration.</p><p>Essayé sur un rapport de CI de mon framework QA : tous les tests exécutés réussissent, et la réponse est <span style="white-space:nowrap">NO-GO</span>. Les tests Kafka tournent dans un autre job qui n'exporte pas son rapport, donc rien n'y prouve la facturation.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>JUnit</span><span>GitHub Action</span><span>Traçabilité</span></div><a class="more" data-repo="release-readiness-gate" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
       <div class="side">
 <figure class="anim" data-anim="gate" data-repo-name="release-readiness-gate">
 <svg viewBox="0 0 400 280" role="img" aria-label="Animation : six exigences, leurs tests, et la décision de mise en production">
@@ -240,7 +240,7 @@ TestTrue(<span class="s">"le personnage est mort"</span>, Health-&gt;IsDead());<
 <ol class="cap">
 <li>Six exigences de mon framework QA, avec leur criticité. Les niveaux sont un exemple.</li>
 <li>Le rapport de CI relie chaque test à son exigence : 28 réussis, 1 ignoré.</li>
-<li>Tout est vert, mais aucun test ne prouve la facturation. Réponse : NO-GO.</li>
+<li>Tout est vert, mais aucun test ne prouve la facturation. Réponse : <span style="white-space:nowrap">NO-GO</span>.</li>
 <li>J'ajoute un rapport Kafka simulé, avec ses trois tests réussis : GO WITH RISKS. Le test ignoré reste signalé.</li>
 </ol>
 <div class="try"><span>Rapport Kafka :</span><button type="button" data-step="2" data-option="without">Absent</button><button type="button" data-step="3" data-option="with">Présent (simulé)</button></div>
