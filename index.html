@@ -82,6 +82,15 @@ h1{font-size:clamp(2.6rem,6.4vw,5rem);margin:22px 0}
 .metric:last-child{border:0}
 .metric strong{display:block;font:400 clamp(2rem,4vw,3rem)/1 var(--serif);color:var(--accent);margin:8px 0}
 .metric small{color:var(--muted);font-size:.82rem}
+.metric small b{display:block;font-weight:500;color:var(--text)}
+.gauge{position:relative;height:6px;margin:14px 0 14px;border-radius:9px;background:var(--line)}
+.gauge i{display:block;height:100%;width:var(--v);border-radius:9px;background:var(--accent);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.js .rv:not(.in) .gauge i{transform:scaleX(0)}
+.gauge u{position:absolute;left:var(--from);top:-4px;width:2px;height:14px;background:var(--text);box-shadow:0 0 0 2px var(--card)}
+.source{margin:14px 2px 0;font-size:.82rem;color:var(--muted)}
+.metrics.proof{margin-top:34px;background:none}
+.metrics.proof .metric{padding:18px 24px}
+.metrics.proof strong{font-size:1.6rem;color:var(--text);margin:6px 0}
 
 /* ABOUT */
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
@@ -119,12 +128,17 @@ h1{font-size:clamp(2.6rem,6.4vw,5rem);margin:22px 0}
 .proj a.more{font:.85rem var(--mono);color:var(--accent);border-bottom:1px solid currentColor}
 .code{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;font:.78rem/1.8 var(--mono);overflow-x:auto;white-space:pre}
 .code .k{color:var(--accent)}.code .s{color:var(--warn)}.code .c{color:var(--muted)}.code .p{color:var(--pass)}
+.archive{list-style:none;margin-top:22px}
+.archive li{display:grid;grid-template-columns:70px 260px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:.92rem}
+.archive span,.archive a{font-family:var(--mono);font-size:.85rem}.archive span,.archive small{color:var(--muted)}.archive a{color:var(--accent)}.archive small{font-size:.92rem}
 
 /* TIMELINE */
 .tl{margin-top:44px;border-left:1px solid var(--line);margin-left:6px}
 .tl article{padding:0 0 38px 32px;position:relative}
 .tl article::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
 .tl .when{font:.78rem var(--mono);color:var(--muted)}
+.tl .when b{margin-left:12px;font-weight:500;color:var(--pass)}
+.tl article.now::before{background:var(--pass);border-color:var(--pass)}
 .tl h3{font-size:1.4rem;margin:4px 0 6px}
 .tl p{color:var(--muted);max-width:64ch}
 
@@ -150,7 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   #menu{display:grid}
   section{padding:80px 0}
 }
-@media (max-width:600px){.grid3{grid-template-columns:1fr}}
+@media (max-width:600px){.grid3{grid-template-columns:1fr}.archive li{grid-template-columns:50px 1fr}.archive small{grid-column:2}.metric{padding:20px 16px}.metrics.proof .metric{padding:16px}}
 </style>
 </head>
 <body>
@@ -193,11 +207,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     </div>
   </div>
   <div class="wrap">
-    <div class="metrics" style="grid-column:1/-1">
-      <div class="metric"><span class="label">Tests automatisés</span><strong data-n="28">0</strong><small>E2E, API et sécurité réussis en CI (1 ignoré)</small></div>
-      <div class="metric"><span class="label">Tests Kafka</span><strong data-n="3">0</strong><small>facture, doublons et dead-letter topic</small></div>
-      <div class="metric"><span class="label">Charge k6</span><strong data-n="1857">0</strong><small>requêtes en CI, 0 erreur</small></div>
-      <div class="metric"><span class="label">Qistas</span><strong data-n="63">0</strong><small>cas de test pour chatbots arabes, dont une partie en relecture</small></div>
+    <div style="grid-column:1/-1">
+      <div class="metrics rv">
+        <div class="metric"><span class="label">Couverture</span><strong data-n="85" data-s=" %">85 %</strong><div class="gauge" style="--v:85%;--from:30%"><i></i><u></u></div><small><b>des parcours critiques automatisés</b>30 % au départ (repère) · BuyAnyAutoPart</small></div>
+        <div class="metric"><span class="label">Temps de régression</span><strong data-n="70" data-p="−" data-s=" %">−70 %</strong><div class="gauge" style="--v:70%"><i></i></div><small><b>40 h ramenées à 12 h</b>BuyAnyAutoPart</small></div>
+        <div class="metric"><span class="label">Latence P95</span><strong data-n="80" data-p="−" data-s=" %">−80 %</strong><div class="gauge" style="--v:80%"><i></i></div><small><b>2,4 s ramenées à 480 ms</b>BuyAnyAutoPart</small></div>
+        <div class="metric"><span class="label">Exigences</span><strong data-n="92" data-s=" %">92 %</strong><div class="gauge" style="--v:92%"><i></i></div><small><b>couvertes par des tests</b>UPTOTEST</small></div>
+      </div>
+      <p class="source">Résultats de mes missions. Ci-dessous, ceux de mes projets publics, à vérifier dans leurs dépôts.</p>
+      <div class="metrics proof">
+        <div class="metric"><span class="label">Framework QA</span><strong data-n="28">28</strong><small>tests E2E, API et sécurité réussis (1 ignoré)</small></div>
+        <div class="metric"><span class="label">Tests Kafka</span><strong data-n="3">3</strong><small>facture, doublons et dead-letter topic</small></div>
+        <div class="metric"><span class="label">Charge k6</span><strong data-n="0" data-s=" %">0 %</strong><small>d'erreur sur 1 857 requêtes</small></div>
+        <div class="metric"><span class="label">Qistas</span><strong data-n="63">63</strong><small>cas de test pour chatbots arabes, dont une partie en relecture</small></div>
+      </div>
     </div>
   </div>
   </div>
@@ -245,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section id="projects">
   <div class="wrap">
     <h2 class="rv">Du code qui <em>teste</em> du code.</h2>
-    <p class="lead rv">Quatre projets, dont Qistas, un outil open source évalué en CI sur un vrai juge LLM. Chaque dépôt contient son README, ses tests et son pipeline CI.</p>
+    <p class="lead rv">Sept projets, dont Qistas, un outil open source évalué en CI sur un vrai juge LLM. Chaque dépôt contient son README, ses tests et son pipeline CI.</p>
 
     <article class="proj rv">
       <div><span class="n">PROJET 01 · QUALITÉ IA · OPEN SOURCE</span><h3>Qistas, la quality gate des chatbots arabes</h3><p>CLI et GitHub Action open source qui évaluent un chatbot arabe à chaque pull request : dialecte (golfe, égyptien, maghrébin, arabe standard), fidélité aux documents, fuites de données régionales (Emirates ID, IBAN SA/AE, CIN) et injections en arabe et en arabizi. Un juge LLM (Claude, Gemini ou OpenAI) et des règles déterministes ; une seule faille de sécurité bloque la PR.</p><p>Démo réelle en CI : sur un bot d'exemple, Qistas a détecté un mauvais registre puis un refus manquant ; après correction, le score de dialecte est passé de 0,64 à 0,96.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>LLM-as-judge</span><span>GitHub Actions</span><span>Arabe</span><span>Red-teaming</span></div><a class="more" data-repo="qistas" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a> &nbsp; <a class="more" href="https://github.com/Chaams/qistas/pull/2" target="_blank" rel="noopener">La démo en CI ↗</a></div>
@@ -281,6 +304,37 @@ Health-&gt;ApplyDamage(<span class="p">999.f</span>);
 TestTrue(<span class="s">"le personnage est mort"</span>, Health-&gt;IsDead());</div>
     </article>
 
+    <article class="proj rv">
+      <div><span class="n">PROJET 05 · DÉCISION DE RELEASE</span><h3>GO ou NO-GO, avec les preuves</h3><p>Une décision de mise en production tirée des rapports JUnit, des exigences et des défauts ouverts dans GitHub Issues. Une exigence sans test réussi ne compte pas comme verte, un résultat trop ancien non plus, et chaque dérogation porte un nom et une date d'expiration.</p><p>Essayé sur un rapport de CI de mon framework QA : tous les tests exécutés réussissent, et la réponse est NO-GO. Les tests Kafka tournent dans un autre job qui n'exporte pas son rapport, donc rien n'y prouve la facturation.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>JUnit</span><span>GitHub Action</span><span>Traçabilité</span></div><a class="more" data-repo="release-readiness-gate" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
+      <div class="code"><span class="c">$ python readiness.py --junit examples/junit.xml ...</span>
+<span style="color:var(--fail)">Release decision: NO-GO</span>
+5/6 requirements proven
+100.0 % of 28 executed tests passed (1 skipped)
+
+<span style="color:var(--fail)">BLOCKS</span>  REQ-INVOICE  no passing test proves it
+<span class="s">risk</span>    REQ-A11Y     1 skipped test(s)</div>
+    </article>
+    <article class="proj rv">
+      <div><span class="n">PROJET 06 · SÉLECTION DE TESTS</span><h3>Lancer les bons tests, et mesurer le risque</h3><p>L'outil relie chaque fonction Python aux tests qui l'exécutent, puis ne lance que ceux touchés par une modification. Dès que l'effet est incertain (configuration, constante, fixture partagée), il relance tout.</p><p>Pour vérifier qu'il n'oublie rien, j'injecte des bugs un par un. Sur Qistas (118 tests), la suite complète en détecte 40 sur 60 sous Windows et 38 sur 60 en CI Linux. La sélection n'en manque aucun, en lançant en moyenne 15 % des tests. Le README explique l'écart entre les deux machines et les limites d'un petit échantillon.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>pytest</span><span>coverage.py</span><span>AST</span><span>Mutation testing</span></div><a class="more" data-repo="test-impact-analysis" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
+      <div class="code"><span class="c">$ python evaluate.py --limit 60 --seed 1</span>
+                     Windows   Linux
+bugs injected             60      60
+caught by full suite      40      38
+missed by selection <span class="p">       0       0</span>
+average tests run   <span class="p">  15.2 %  15.2 %</span>
+<span class="c"># Qistas, commit 7d16025, 118 tests</span></div>
+    </article>
+    <article class="proj rv">
+      <div><span class="n">PROJET 07 · DONNÉES CLINIQUES</span><h3>Contrôles de saisie pour études cliniques</h3><p>Un formulaire décrit en YAML, un export CSV, et la liste des questions à renvoyer au centre : type, limites, dates, règles entre champs, doublons. Chaque revue est inscrite dans un journal chaîné par SHA-256, qui signale une ligne modifiée ou supprimée au milieu.</p><p>Prototype sur données synthétiques : 121 lignes, 11 erreurs placées exprès, 11 trouvées, aucune fausse alerte. Jamais utilisé dans une étude réelle, et pas un système validé.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>Qualité des données</span><span>Piste d'audit</span></div><a class="more" data-repo="clinical-edit-checks" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
+      <div class="code"><span class="c"># examples/study.yaml</span>
+sbp: { <span class="k">type</span>: number, <span class="k">min</span>: <span class="p">60</span>, <span class="k">max</span>: <span class="p">250</span> }
+rules:
+  - { <span class="k">id</span>: CONSENT, <span class="k">left</span>: consent_date,
+      <span class="k">op</span>: <span class="s">'&lt;='</span>, <span class="k">right</span>: visit_date }
+<span class="c">$ python checks.py review examples/vitals.csv ...</span>
+121 records, 11 queries (queries.csv)</div>
+    </article>
+
     <h3 class="subhead rv">Pipeline jeu vidéo &amp; outils 3D</h3>
     <p class="lead rv">Une chaîne complète pilotée par MCP : sculpture et modélisation (ZBrush, Blender, 3ds Max, Maya), validation automatique, import dans Unreal Engine. Les mentions « réel » indiquent ce qui a été exécuté avec le vrai logiciel.</p>
     <div class="grid3">
@@ -291,6 +345,14 @@ TestTrue(<span class="s">"le personnage est mort"</span>, Health-&gt;IsDead());<
       <article class="suite rv"><header><span>MCP</span><span class="part">● 13 tests · ZBrush non testé</span></header><h3>MCP · ZBrush</h3><p>Analyse des exports OBJ par SubTool et plan de décimation vers le budget, ou retopologie.</p><div class="tags"><span>ZBrush</span><span>OBJ</span><span>Décimation</span></div><a class="more" data-repo="zbrush-mcp-bridge" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></article>
       <article class="suite rv"><header><span>MCP</span><span class="ok">● Bout en bout réel</span></header><h3>Orchestrateur LangGraph</h3><p>Brief → Blender → validation → correction auto → Unreal, en parlant MCP aux serveurs.</p><div class="tags"><span>LangGraph</span><span>MCP</span><span>Bout en bout</span></div><a class="more" data-repo="ai-gamedev-orchestrator" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></article>
       </div>
+
+    <h3 class="subhead rv">Archives</h3>
+    <p class="lead rv">Trois premiers essais, dont le travail continue dans Qistas.</p>
+    <ul class="archive rv">
+      <li><span>2026</span><a data-repo="rag-eval-bench" href="#" target="_blank" rel="noopener">rag-eval-bench ↗</a><small>évaluation de réponses RAG</small></li>
+      <li><span>2026</span><a data-repo="llmops-eval-pipeline" href="#" target="_blank" rel="noopener">llmops-eval-pipeline ↗</a><small>comparaison à une référence en CI</small></li>
+      <li><span>2026</span><a data-repo="llm-guardrails-redteam" href="#" target="_blank" rel="noopener">llm-guardrails-redteam ↗</a><small>garde-fous et corpus d'attaques</small></li>
+    </ul>
   </div>
 </section>
 
@@ -301,7 +363,7 @@ TestTrue(<span class="s">"le personnage est mort"</span>, Health-&gt;IsDead());<
     <div class="tl">
       <article class="rv"><span class="when">Avr — Sep 2026 · en parallèle</span><h3>Automatisation QA & workflows IA · Projets indépendants</h3><p>Architectures d'automatisation multi-agents pour accélérer le cycle de test web et API : prompts structurés transformant des spécifications en scénarios BDD (Gherkin), génération de scripts E2E et aide au diagnostic des échecs de régression. Python, Playwright (dont Playwright MCP), n8n, Claude Code.</p></article>
       <article class="rv"><span class="when">2026</span><h3>Chef de projet · Pipeline de contenu assisté par IA</h3><p>Intégration de l'IA dans la production et la publication de contenus (vidéos longues et formats courts) au sein d'une équipe média de 4 personnes : prompts créatifs, automatisation des étapes répétitives, coordination des workflows de diffusion. Python, PowerShell, n8n, générateurs IA, tunnels Cloudflare.</p></article>
-      <article class="rv"><span class="when">Sep 2025 — Aujourd'hui</span><h3>QA &amp; Software Quality Architect · BuyAnyAutoPart (Dubaï, remote)</h3><p>Plateforme e-commerce B2B SaaS. Framework d'automatisation E2E créé de zéro : couverture des parcours critiques de 30 % à 85 %, régression de 40 h à 12 h, plus de 35 défauts critiques détectés avant la production en 6 mois. Tests de charge jusqu'à 8 000 utilisateurs virtuels, P95 ramené de 2,4 s à 480 ms.</p></article>
+      <article class="rv now"><span class="when">Sep 2025 — Aujourd'hui<b>● en poste</b></span><h3>QA &amp; Software Quality Architect · BuyAnyAutoPart (Dubaï, remote)</h3><p>Plateforme e-commerce B2B SaaS. Framework d'automatisation E2E créé de zéro : couverture des parcours critiques de 30 % à 85 %, régression de 40 h à 12 h, plus de 35 défauts critiques détectés avant la production en 6 mois. Tests de charge jusqu'à 8 000 utilisateurs virtuels, P95 ramené de 2,4 s à 480 ms.</p></article>
       <article class="rv"><span class="when">Mai 2023 — Sep 2025</span><h3>QA Automation Engineer · UPTOTEST (Tunis)</h3><p>SaaS B2B de gestion commerciale et financière. Couverture des exigences portée à 92 %, densité de défauts en production réduite de 38 %, tests de charge avant chaque clôture (temps de clôture réduit de 35 %), mentorat de 4 QA juniors.</p></article>
       <article class="rv"><span class="when">Fév 2021 — Mai 2023</span><h3>QA Engineer, Automatisation &amp; Validation fonctionnelle · Inspark (Tunis)</h3><p>Applications ERP et finance pour des grands comptes. Plans de test et plus de 600 cas de test automatisés, validation des clôtures mensuelles réduite de 50 %, contrôle des données par SQL.</p></article>
       <article class="rv"><span class="when">Sep 2014 — Jan 2021</span><h3>Support IT entreprise · Hewlett-Packard (HP) &amp; Bell Canada (Tunis)</h3><p>Diagnostic et résolution à distance (niveaux 1 et 2), qualification et escalade des incidents (ITIL), analyse de logs et des causes racines, runbooks et base de connaissances. SLA respectés à 98,5 %.</p></article>
@@ -337,7 +399,7 @@ $$('[data-repo]').forEach(a=>a.href=`https://github.com/${GH}/${a.dataset.repo}`
 $$('[data-gh]').forEach(a=>a.href=`https://github.com/${GH}`);
 
 /* theme */
-const root=document.documentElement;
+const root=document.documentElement;root.classList.add('js');
 try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
 $('#theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
 
