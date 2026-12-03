@@ -216,7 +216,7 @@ document.querySelectorAll('[data-anim]').forEach(figure => {
   const label = () => { play.textContent = playing ? '❚❚' : '▶'; play.ariaLabel = LABELS[playing ? 1 : 0]; };
   const tick = now => {
     if (!playing) return;
-    t = Math.min(stop, t + Math.min(100, now - before) / 1000 / SECONDS);
+    t = Math.min(stop, t + Math.min(1000, now - before) / 1000 / SECONDS);
     before = now;
     if (t >= stop) pause();
     paint();
