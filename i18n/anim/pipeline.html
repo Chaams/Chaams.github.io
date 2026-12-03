@@ -1,0 +1,20 @@
+<figure class="anim" data-anim="pipeline" data-repo-name="ai-gamedev-orchestrator">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation : un baril va de Blender à Unreal, et revient en arrière quand son nom est refusé">
+<path class="wire" d="M118 102H148M252 102H282"/>
+<g class="node"><rect x="14" y="80" width="104" height="44" rx="10"/><text x="66" y="107" data-ltr>Blender</text></g><g class="node"><rect x="148" y="80" width="104" height="44" rx="10"/><text x="200" y="107">validation</text></g><g class="node"><rect x="282" y="80" width="104" height="44" rx="10"/><text x="334" y="107" data-ltr>Unreal</text></g>
+<g class="loop"><path d="M200 76C190 34 76 34 66 72M60 62L66 74L76 66"/><text class="t" x="133" y="30">nom corrigé</text></g>
+<g class="barrel"><path d="M-19 -22C-19 -30 19 -30 19 -22V22C19 30 -19 30 -19 22ZM-19 -8C-10 -3 10 -3 19 -8M-19 10C-10 15 10 15 19 10M-19 -22C-10 -16 10 -16 19 -22"/><text class="m name" y="50" data-ltr>oil barrel</text></g>
+<text class="t bad refused" x="200" y="262">préfixe manquant</text><text class="t good passed" x="200" y="262">conforme</text><text class="t bad heavy" x="200" y="150">trop de triangles : rejeté</text>
+<text class="t good done" x="334" y="62">importé</text>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>Le brief demande un baril. L'orchestrateur pilote Blender par MCP, qui génère le modèle.</li>
+<li>La validation refuse le nom : il manque le préfixe attendu par Unreal.</li>
+<li>Le nom est corrigé tout seul, Blender régénère, la validation passe. Trois tentatives au plus.</li>
+<li>Unreal importe le modèle. Exécution réelle : 64 s, deux tentatives, Blender 4.1 et Unreal 5.4.</li>
+<li data-for="heavy">Un excès de triangles ne se corrige pas en renommant : le modèle est rejeté et n'arrive jamais dans Unreal.</li>
+</ol>
+<div class="try"><span>À vous :</span><button type="button" data-step="1" data-option="heavy">Trop de triangles</button></div>
+<a class="mp4" href="/assets/anim/pipeline-{lang}.mp4" download>Télécharger la vidéo</a>
+</figure>

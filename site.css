@@ -171,3 +171,56 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media (max-width:1000px) and (min-width:901px){nav ul{gap:18px}}
 @media (max-width:420px){.langs a{padding:9px 5px}.logo{font-size:.82rem}.tools{gap:6px}}
 .langs a[lang=ar]{font:600 1.05rem/1 'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
+
+/* PROJECT ANIMATIONS */
+.side{display:grid;gap:18px}.side>*{min-width:0}
+.anim{width:100%;max-width:620px;margin:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:16px}
+.anim svg{display:block;width:100%;height:auto;direction:ltr}
+.anim text{text-anchor:middle;fill:var(--text);font:500 14px var(--sans)}
+.anim :is(.m,.node,.msg,[data-ltr]) text,.anim text.m{font:500 13px var(--mono)}
+.anim text.big{font:600 40px var(--serif)}
+.anim .node rect,.anim .panel,.anim .block rect{fill:var(--bg2);stroke:var(--line);stroke-width:1.5}
+.anim .node.on rect{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 16%,var(--bg2))}
+.anim .wire{stroke:var(--line);stroke-width:2;fill:none}
+.anim .token,.anim .msg rect,.anim .dots .on{fill:var(--accent)}
+.anim .msg text{fill:var(--accent-ink)}.anim .msg.bad rect{fill:var(--fail)}
+.anim .door path{stroke:var(--muted);stroke-width:3;stroke-dasharray:5 4}.anim .door text{fill:var(--muted)}
+.anim .door.stop path{stroke:var(--warn);stroke-dasharray:none}.anim .door.stop text{fill:var(--warn)}
+.anim .door.open path{stroke:var(--pass)}.anim .door.open text{fill:var(--pass)}
+.anim .hold{stroke:var(--warn);stroke-width:12;stroke-linecap:round}
+.anim text.mute{fill:var(--muted)}.anim .good{fill:var(--pass)}.anim .warn{fill:var(--warn)}.anim .bad{fill:var(--fail)}
+.anim .dots rect{fill:var(--line)}.anim .dots .on{fill:var(--accent)}.anim .dots .good{fill:var(--pass)}.anim .dots .bad{fill:var(--fail)}.anim .dots .seen{fill:color-mix(in srgb,var(--pass) 45%,var(--line))}
+.anim .dot.skip{fill:none;stroke:var(--warn);stroke-width:2}
+.anim .alarm{fill:color-mix(in srgb,var(--fail) 18%,transparent)}
+.anim .verdict text{font:600 22px var(--serif);fill:var(--bg)}.anim .nogo rect{fill:var(--fail)}.anim .risks rect{fill:var(--warn)}
+.anim .life{fill:var(--pass)}.anim .life.low{fill:var(--fail)}
+.anim .actor{stroke:var(--text);stroke-width:5;stroke-linecap:round;fill:none}.anim .actor.dead{stroke:var(--muted)}
+.anim .link{stroke:var(--pass);stroke-width:4}.anim .link.bad{stroke:var(--fail);stroke-dasharray:4 5}
+.anim .block.bad rect{stroke:var(--fail)}.anim .block{fill:none}
+.anim .loop path{fill:none;stroke:var(--accent);stroke-width:2.5}
+.anim .barrel path{fill:var(--bg2);stroke:var(--accent);stroke-width:2.5}
+.anim .ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
+.anim button{font:500 .85rem var(--sans);color:var(--text);background:none;border:1px solid var(--line);border-radius:999px;cursor:pointer;min-height:36px;padding:6px 14px}
+.anim button:hover,.anim button[aria-pressed=true]{border-color:var(--accent)}
+.anim button[aria-pressed=true]{color:var(--accent)}
+.anim .play{width:40px;height:40px;padding:0;flex:none;font-size:.8rem;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.anim .step{flex:1;border:0;border-radius:0;padding:0;position:relative}
+.anim .step::before,.anim .step i{content:"";position:absolute;inset:16px 0;border-radius:9px;background:var(--line)}
+.anim .step i{background:var(--accent);transform:scaleX(0);transform-origin:left}
+[dir=rtl] .anim .step i{transform-origin:right}
+.anim .cap{list-style:none;margin:6px 0 12px;display:grid;font-size:.95rem;line-height:1.5}
+.anim:not(.live) :is(.try,[data-for]){display:none}
+.anim.live .cap li{grid-area:1/1;opacity:0;transition:opacity .25s}
+.anim.live .cap li[data-for]{visibility:hidden}
+.anim.live .cap li.on{opacity:1;visibility:visible}
+.anim .try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem;color:var(--muted)}
+.anim .mp4{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.anim .mp4:hover{color:var(--accent)}
+.solo{max-width:620px;margin-top:40px}
+/* full frame, only used by i18n/film.mjs */
+.film-page{overflow:hidden}.film-page .film{max-width:none;position:fixed;inset:0;z-index:999;border:0;border-radius:0;padding:44px 60px;background:var(--bg)}
+.film::before{content:attr(data-repo-name);display:block;direction:ltr;text-align:left;font:500 28px var(--mono);color:var(--accent);margin-bottom:26px}
+.film::after{content:"github.com/Chaams";position:absolute;left:60px;bottom:34px;font:500 22px var(--mono);color:var(--muted)}
+.film :is(.play,.try,.mp4){display:none}.film .ctl{margin-top:34px}.film .cap{font-size:34px;line-height:1.4;margin-top:8px}.film.live .cap li{transition:none}
+@media (max-width:600px){.anim svg{width:calc(100% + 20px);margin-inline:-10px}.anim text{font-size:15px}}
+[dir=rtl] .anim text.t{direction:rtl}

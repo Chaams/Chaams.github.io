@@ -125,63 +125,202 @@
     </article>
     <article class="proj rv">
       <div><span class="n">PROJECT 02 · AGENTS</span><h3>LangGraph + MCP multi-agent system</h3><p>Planner, generator, runner and analyst orchestrated by a LangGraph graph, with human approval before execution. The tools are exposed through an MCP server that Claude or an IDE can use.</p><div class="tags" style="margin-bottom:18px"><span>LangGraph</span><span>MCP</span><span>Python</span><span>pytest</span></div><a class="more" data-repo="multi-agent-langgraph-mcp" href="#" target="_blank" rel="noopener">See the repository ↗</a></div>
-      <div class="code"><span class="c"># src/graph.py</span>
+      <div class="side">
+<figure class="anim" data-anim="agents" data-repo-name="multi-agent-langgraph-mcp">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation: a ticket goes through four agents, with a stop before execution">
+<path class="wire" d="M20 37H392"/>
+<g data-ltr><g class="node"><rect x="20" y="20" width="78" height="34" rx="8"/><text x="59" y="42">planner</text></g><g class="node"><rect x="118" y="20" width="78" height="34" rx="8"/><text x="157" y="42">generator</text></g><g class="node"><rect x="216" y="20" width="78" height="34" rx="8"/><text x="255" y="42">runner</text></g><g class="node"><rect x="314" y="20" width="78" height="34" rx="8"/><text x="353" y="42">analyst</text></g></g>
+<g class="door"><path d="M206 8V66"/><text class="t" x="206" y="84">human approval</text></g>
+<circle class="token" r="6"/>
+<rect class="panel" x="20" y="100" width="372" height="164" rx="12"/>
+<g class="paper"><text class="t mute" x="206" y="130">Ticket: sign in</text><text class="t" x="206" y="168">1. Normal case</text><text class="t" x="206" y="198">2. Empty value</text><text class="t" x="206" y="228">3. Access denied</text></g>
+<g class="paper" data-ltr><text class="m" x="206" y="150">def test_scenario_1(): ...</text><text class="m" x="206" y="186">def test_scenario_2(): ...</text><text class="m" x="206" y="222">def test_scenario_3(): ...</text></g>
+<g class="paper"><path class="hold" d="M192 136V184M220 136V184"/><text class="t" x="206" y="228">Waiting for your approval</text></g>
+<g class="paper"><text class="big good" x="206" y="180">3 / 3</text><text class="t" x="206" y="222">tests passed, report written</text></g>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>The planner reads a ticket and turns it into three scenarios: normal, empty value, access denied.</li>
+<li>The generator writes one pytest skeleton per scenario. Without an API key these steps follow fixed rules; an LLM can replace them.</li>
+<li>The graph stops before the runner. A human reads the tests before anything runs.</li>
+<li>Once approved, the tests run and the analyst sums up the result.</li>
+<li data-for="no">Without approval the graph stays paused: the runner is never called.</li>
+<li data-for="yes">Approved: the graph resumes where it stopped.</li>
+</ol>
+<div class="try"><span>Your turn:</span><button type="button" data-step="3" data-option="yes">Approve</button><button type="button" data-step="3" data-option="no">Do not approve</button></div>
+<a class="mp4" href="/assets/anim/agents-en.mp4" download>Download the video</a>
+</figure>
+<div class="code"><span class="c"># src/graph.py</span>
 g = StateGraph(QAState)
 <span class="k">for</span> name, fn <span class="k">in</span> [(<span class="s">"planner"</span>, planner), (<span class="s">"generator"</span>, generator),
                  (<span class="s">"runner"</span>, runner), (<span class="s">"analyst"</span>, analyst)]:
     g.add_node(name, fn)
 g.add_edge(START, <span class="s">"planner"</span>)  <span class="c"># ... -> analyst -> END</span>
 <span class="k">return</span> g.compile(interrupt_before=[<span class="s">"runner"</span>])
-<span class="p">✔ human review before execution</span></div>
+<span class="p">✔ human review before execution</span></div></div>
     </article>
 <article class="proj rv">
       <div><span class="n">PROJECT 03 · QA AUTOMATION</span><h3>QA framework: E2E, API, Kafka and performance</h3><p>The framework tests its own application: E2E on three browsers, WCAG A/AA accessibility, API contracts, security (authentication, IDOR, mass assignment), Kafka flows and k6 load with thresholds, in GitHub Actions. Known limit: the accessibility test is skipped on Firefox.</p><div class="tags" style="margin-bottom:18px"><span>Playwright</span><span>TypeScript</span><span>Kafka</span><span>k6</span><span>GitHub Actions</span></div><a class="more" data-repo="qa-automation-framework" href="#" target="_blank" rel="noopener">See the repository ↗</a></div>
-      <div class="code"><span class="c">// tests/e2e/checkout.spec.ts</span>
+      <div class="side">
+<figure class="anim" data-anim="kafka" data-repo-name="qa-automation-framework">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation: order events go through Kafka to the invoice or to the dead-letter topic">
+<g class="lane"><path class="wire" d="M128 120H136M264 120L276 68M264 120L276 188"/>
+<g data-ltr><g class="node"><rect x="6" y="102" width="122" height="36" rx="8"/><text x="67" y="124">orders.created</text></g><g class="node"><rect x="136" y="102" width="128" height="36" rx="8"/><text x="200" y="124">invoice-service</text></g><g class="node"><rect x="272" y="50" width="124" height="36" rx="8"/><text x="334" y="72">invoices.issued</text></g><g class="node"><rect x="272" y="170" width="124" height="36" rx="8"/><text x="334" y="192">orders.dlq</text></g></g></g>
+<g data-ltr><g class="msg"><rect x="-27" y="-3" width="54" height="24" rx="6"/><text y="14">42.00</text></g><g class="msg"><rect x="-27" y="-3" width="54" height="24" rx="6"/><text y="14">1.00</text></g><g class="msg"><rect x="-27" y="-3" width="54" height="24" rx="6"/><text y="14">1.00</text></g><g class="msg bad"><rect x="-38" y="-3" width="76" height="24" rx="6"/><text y="14">{not json</text></g><g class="msg"><rect x="-27" y="-3" width="54" height="24" rx="6"/><text y="14">5.00</text></g></g>
+<text class="t warn dup" x="200" y="205">already invoiced, ignored</text>
+<g class="check"><text class="t good" x="200" y="100">✔ one order, one invoice</text></g><g class="check"><text class="t good" x="200" y="136">✔ a duplicate is not invoiced again</text></g><g class="check"><text class="t good" x="200" y="172">✔ an error does not block the next one</text></g>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>An order reaches Kafka. The service issues an invoice, and the test checks the exact amount.</li>
+<li>The same event is sent twice. Only one invoice must come out.</li>
+<li>An unreadable message goes to the dead-letter topic, and the next order is still invoiced.</li>
+<li>Three tests, run against a real Kafka broker.</li>
+</ol>
+<div class="try"><span>Your turn:</span><button type="button" data-step="0" data-option="one">Order</button><button type="button" data-step="1" data-option="twice">Duplicate</button><button type="button" data-step="2" data-option="broken">Unreadable message</button></div>
+<a class="mp4" href="/assets/anim/kafka-en.mp4" download>Download the video</a>
+</figure>
+<div class="code"><span class="c">// tests/e2e/checkout.spec.ts</span>
 <span class="k">await</span> shop.signIn(<span class="s">'alice'</span>);
 <span class="k">await</span> shop.add(<span class="s">'Brake pads'</span>);
 <span class="k">await</span> shop.placeOrder.click();
 <span class="c">// perf/load.k6.js</span>
 <span class="s">'http_req_duration{name:create_order}'</span>:
-  [<span class="s">'p(95)&lt;200'</span>, <span class="s">'p(99)&lt;500'</span>]</div>
+  [<span class="s">'p(95)&lt;200'</span>, <span class="s">'p(99)&lt;500'</span>]</div></div>
     </article>
 <article class="proj rv">
       <div><span class="n">PROJECT 04 · UNREAL ENGINE</span><h3>Unreal Engine gameplay and automated tests</h3><p>A C++ health component (damage, healing, death, event) usable from Blueprints, with Unreal automation tests and a command-line runner for CI.</p><div class="tags" style="margin-bottom:18px"><span>Unreal Engine</span><span>C++</span><span>Automation Tests</span></div><a class="more" data-repo="unreal-gameplay-automation" href="#" target="_blank" rel="noopener">See the repository ↗</a></div>
-      <div class="code"><span class="c">// HealthComponentTest.cpp</span>
+      <div class="side">
+<figure class="anim" data-anim="health" data-repo-name="unreal-gameplay-automation">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation: a character's health bar reacts to damage and healing">
+<text class="m call" x="200" y="34" data-ltr>MaxHealth = 100.f</text>
+<path class="wire" d="M60 146H340"/>
+<g class="actor"><circle cy="-66" r="13"/><path d="M0 -50V-22M0 -22L-12 6M0 -22L12 6M-18 -36H18"/></g>
+<text class="t bad death" x="200" y="62" data-ltr>OnDeath</text>
+<text class="t warn ignored" x="200" y="172">call ignored</text>
+<rect class="panel" x="40" y="186" width="320" height="24" rx="12"/><rect class="life" x="40" y="186" width="320" height="24" rx="12"/>
+<text class="big hp" x="200" y="256" data-ltr>100</text>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>30 points of damage remove 30 health points. The test checks that 70 are left.</li>
+<li>Negative damage must not heal: the call is ignored.</li>
+<li>Healing is capped: +1000 goes back to 100, never above.</li>
+<li>At zero the death event fires once. Healing does not bring the character back.</li>
+<li data-for="ApplyDamage 30">You are playing with the rules of the C++ component, rewritten for this page.</li>
+<li data-for="Heal 50">Healing stops at 100 and does nothing for a dead character.</li>
+<li data-for="ApplyDamage 999">Health never goes below zero.</li>
+</ol>
+<div class="try"><span>Your turn:</span><button type="button" data-step="0" data-option="ApplyDamage 30">Damage 30</button><button type="button" data-step="0" data-option="Heal 50">Heal 50</button><button type="button" data-step="0" data-option="ApplyDamage 999">Damage 999</button><button type="button" data-step="0" data-option="Reset 0">Start again</button></div>
+<a class="mp4" href="/assets/anim/health-en.mp4" download>Download the video</a>
+</figure>
+<div class="code"><span class="c">// HealthComponentTest.cpp</span>
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHealthDeathTest,
     <span class="s">"MyGame.Gameplay.Health.Death"</span>, ...)
 Health-&gt;ApplyDamage(<span class="p">999.f</span>);
-TestTrue(<span class="s">"the character is dead"</span>, Health-&gt;IsDead());</div>
+TestTrue(<span class="s">"the character is dead"</span>, Health-&gt;IsDead());</div></div>
     </article>
 
     <article class="proj rv">
       <div><span class="n">PROJECT 05 · RELEASE DECISION</span><h3>GO or NO-GO, with the evidence</h3><p>A release decision drawn from JUnit reports, requirements and open defects in GitHub Issues. A requirement with no passing test does not count as green, nor does an outdated result, and every waiver has a name and an expiry date.</p><p>Tried on a CI report from my QA framework: every executed test passes, and the answer is NO-GO. The Kafka tests run in another job that does not export its report, so nothing there proves invoicing.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>JUnit</span><span>GitHub Action</span><span>Traceability</span></div><a class="more" data-repo="release-readiness-gate" href="#" target="_blank" rel="noopener">See the repository ↗</a></div>
-      <div class="code"><span class="c">$ python readiness.py --junit examples/junit.xml ...</span>
+      <div class="side">
+<figure class="anim" data-anim="gate" data-repo-name="release-readiness-gate">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation: six requirements, their tests, and the release decision">
+<rect class="alarm" x="6" y="102" width="388" height="30" rx="8"/>
+<g class="req"><text class="m" x="62" y="26" data-ltr>REQ-LOGIN</text><text class="t mute" x="150" y="26">high</text><circle class="dot good" cx="196" cy="21" r="4.5"/><circle class="dot good" cx="209" cy="21" r="4.5"/><circle class="dot good" cx="222" cy="21" r="4.5"/><circle class="dot good" cx="235" cy="21" r="4.5"/><circle class="dot good" cx="248" cy="21" r="4.5"/><circle class="dot good" cx="261" cy="21" r="4.5"/><text class="t good mark" x="382" y="26">✔</text></g>
+<g class="req"><text class="m" x="62" y="58" data-ltr>REQ-CHECKOUT</text><text class="t mute" x="150" y="58">high</text><circle class="dot good" cx="196" cy="53" r="4.5"/><circle class="dot good" cx="209" cy="53" r="4.5"/><circle class="dot good" cx="222" cy="53" r="4.5"/><circle class="dot good" cx="235" cy="53" r="4.5"/><circle class="dot good" cx="248" cy="53" r="4.5"/><circle class="dot good" cx="261" cy="53" r="4.5"/><circle class="dot good" cx="274" cy="53" r="4.5"/><circle class="dot good" cx="287" cy="53" r="4.5"/><circle class="dot good" cx="300" cy="53" r="4.5"/><circle class="dot good" cx="313" cy="53" r="4.5"/><circle class="dot good" cx="326" cy="53" r="4.5"/><circle class="dot good" cx="339" cy="53" r="4.5"/><circle class="dot good" cx="352" cy="53" r="4.5"/><text class="t good mark" x="382" y="58">✔</text></g>
+<g class="req"><text class="m" x="62" y="90" data-ltr>REQ-RBAC</text><text class="t mute" x="150" y="90">high</text><circle class="dot good" cx="196" cy="85" r="4.5"/><circle class="dot good" cx="209" cy="85" r="4.5"/><circle class="dot good" cx="222" cy="85" r="4.5"/><text class="t good mark" x="382" y="90">✔</text></g>
+<g class="req"><text class="m" x="62" y="122" data-ltr>REQ-INVOICE</text><text class="t mute" x="150" y="122">high</text><circle class="dot kafka good" cx="196" cy="117" r="4.5"/><circle class="dot kafka good" cx="209" cy="117" r="4.5"/><circle class="dot kafka good" cx="222" cy="117" r="4.5"/><text class="t bad mark" x="382" y="122">✘</text><text class="t good late" x="382" y="122">✔</text></g>
+<g class="req"><text class="m" x="62" y="154" data-ltr>REQ-STOCK</text><text class="t mute" x="150" y="154">medium</text><circle class="dot good" cx="196" cy="149" r="4.5"/><circle class="dot good" cx="209" cy="149" r="4.5"/><circle class="dot good" cx="222" cy="149" r="4.5"/><circle class="dot good" cx="235" cy="149" r="4.5"/><text class="t good mark" x="382" y="154">✔</text></g>
+<g class="req"><text class="m" x="62" y="186" data-ltr>REQ-A11Y</text><text class="t mute" x="150" y="186">medium</text><circle class="dot good" cx="196" cy="181" r="4.5"/><circle class="dot good" cx="209" cy="181" r="4.5"/><circle class="dot skip" cx="222" cy="181" r="4.5"/><text class="t warn mark" x="382" y="186">!</text></g>
+<g class="verdict nogo" data-ltr><rect x="110" y="214" width="180" height="50" rx="12"/><text x="200" y="246">NO-GO</text></g>
+<g class="verdict risks" data-ltr><rect x="90" y="214" width="220" height="50" rx="12"/><text x="200" y="246">GO WITH RISKS</text></g>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>Six requirements of my QA framework, with their criticality. The levels are an example.</li>
+<li>The CI report links each test to its requirement: 28 passed, 1 skipped.</li>
+<li>Everything is green, but no test proves invoicing. Answer: NO-GO.</li>
+<li>I add a simulated Kafka report with its three tests passed: GO WITH RISKS. The skipped test is still reported.</li>
+</ol>
+<div class="try"><span>Kafka report:</span><button type="button" data-step="2" data-option="without">Missing</button><button type="button" data-step="3" data-option="with">Present (simulated)</button></div>
+<a class="mp4" href="/assets/anim/gate-en.mp4" download>Download the video</a>
+</figure>
+<div class="code"><span class="c">$ python readiness.py --junit examples/junit.xml ...</span>
 <span style="color:var(--fail)">Release decision: NO-GO</span>
 5/6 requirements proven
 100.0% of 28 executed tests passed (1 skipped)
 
 <span style="color:var(--fail)">BLOCKS</span>  REQ-INVOICE  no passing test proves it
-<span class="s">risk</span>    REQ-A11Y     1 skipped test(s)</div>
+<span class="s">risk</span>    REQ-A11Y     1 skipped test(s)</div></div>
     </article>
     <article class="proj rv">
       <div><span class="n">PROJECT 06 · TEST SELECTION</span><h3>Run the right tests, and measure the risk</h3><p>The tool links each Python function to the tests that execute it, then runs only those a change touches. As soon as the effect is uncertain (configuration, constant, shared fixture), it runs everything.</p><p>To check that it forgets nothing, I inject bugs one by one. On Qistas (118 tests), the full suite catches 40 out of 60 on Windows and 38 out of 60 in Linux CI. The selection misses none of them while running 15% of the tests on average. The README explains the gap between the two machines and the limits of a small sample.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>pytest</span><span>coverage.py</span><span>AST</span><span>Mutation testing</span></div><a class="more" data-repo="test-impact-analysis" href="#" target="_blank" rel="noopener">See the repository ↗</a></div>
-      <div class="code"><span class="c">$ python evaluate.py --limit 60 --seed 1</span>
+      <div class="side">
+<figure class="anim" data-anim="tests" data-repo-name="test-impact-analysis">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation: 118 tests, and only those affected by a change light up">
+<text class="m fn" x="200" y="30" data-ltr>tia.py record</text>
+<g class="dots" transform="translate(22 54)"></g>
+<text class="big sum" x="200" y="216" data-ltr>118</text>
+<text class="t mute mapped" x="200" y="250">tests linked to the functions they run</text>
+<text class="t mute picked" x="200" y="250">tests to run</text>
+<text class="t good found" x="200" y="250">bugs caught, none missed by the selection</text>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>A first full run records which test goes through which function. Here, the 118 tests of Qistas.</li>
+<li>I change one function: only the tests that run it start again, plus those the tool cannot trace.</li>
+<li>This function is used by a shared fixture. The effect is uncertain, so everything runs again.</li>
+<li>60 bugs injected on Windows: the full suite catches 40, the selection the same 40, with 15% of the tests on average. In Linux CI, 38 and 38.</li>
+<li data-for="normalize">29 tests out of 118, or 25%.</li>
+<li data-for="find_pii">18 tests out of 118, or 15%.</li>
+<li data-for="make_judge">12 tests out of 118, or 10%.</li>
+<li data-for="Target.ask">118 tests out of 118: when in doubt, no shortcut.</li>
+</ol>
+<div class="try"><span>Change:</span><button type="button" data-step="1" data-option="normalize" data-ltr>normalize</button><button type="button" data-step="1" data-option="find_pii" data-ltr>find_pii</button><button type="button" data-step="1" data-option="make_judge" data-ltr>make_judge</button><button type="button" data-step="1" data-option="Target.ask" data-ltr>Target.ask</button></div>
+<a class="mp4" href="/assets/anim/tests-en.mp4" download>Download the video</a>
+</figure>
+<div class="code"><span class="c">$ python evaluate.py --limit 60 --seed 1</span>
                      Windows   Linux
 bugs injected             60      60
 caught by full suite      40      38
 missed by selection <span class="p">       0       0</span>
 average tests run   <span class="p">  15.2%  15.2%</span>
-<span class="c"># Qistas, commit 7d16025, 118 tests</span></div>
+<span class="c"># Qistas, commit 7d16025, 118 tests</span></div></div>
     </article>
     <article class="proj rv">
       <div><span class="n">PROJECT 07 · CLINICAL DATA</span><h3>Edit checks for clinical studies</h3><p>A form described in YAML, a CSV export, and the list of queries to send back to the site: type, limits, dates, cross-field rules, duplicates. Each review is written to a log chained with SHA-256, which flags a line changed or removed in the middle.</p><p>Prototype on synthetic data: 121 rows, 11 errors planted on purpose, 11 found, no false alarm. Never used in a real study, and not a validated system.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>Data quality</span><span>Audit trail</span></div><a class="more" data-repo="clinical-edit-checks" href="#" target="_blank" rel="noopener">See the repository ↗</a></div>
-      <div class="code"><span class="c"># examples/study.yaml</span>
+      <div class="side">
+<figure class="anim" data-anim="clinical" data-repo-name="clinical-edit-checks">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation: 121 rows checked, 11 errors found, then an audit trail someone tries to change">
+<g class="sheet"><g class="dots" transform="translate(15 16)"></g>
+<text class="big bad sum" x="62" y="196" data-ltr>11</text><text class="t mute" x="62" y="226">errors</text>
+<g class="query"><text class="m bad" x="180" y="160" data-ltr>12O</text><text class="t" x="300" y="160">letter O, not zero</text></g><g class="query"><text class="m bad" x="180" y="196" data-ltr>1200</text><text class="t" x="300" y="196">impossible pressure</text></g><g class="query"><text class="m bad" x="180" y="232" data-ltr>31/01/2026</text><text class="t" x="300" y="232">wrong format</text></g></g>
+<g class="chainlog"><path class="link" d="M124 120H146"/><path class="link" d="M254 120H276"/>
+<g class="block"><rect x="14" y="76" width="110" height="88" rx="10"/><text class="t" x="69" y="106">Review 1</text><text class="m" x="69" y="140" data-ltr>6ba77c…</text></g><g class="block"><rect x="146" y="76" width="108" height="88" rx="10"/><text class="t" x="200" y="106">Review 2</text><text class="m" x="200" y="140" data-ltr>c33501…</text></g><g class="block"><rect x="276" y="76" width="110" height="88" rx="10"/><text class="t" x="331" y="106">Review 3</text><text class="m" x="331" y="140" data-ltr>9c6cbb…</text></g>
+<text class="m bad edited" x="200" y="60" data-ltr>queries: 11 → 0</text>
+<text class="t bad broken" x="200" y="216">Audit trail altered at line 2</text><text class="t good intact" x="200" y="216">Chain intact</text></g>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>121 synthetic rows go through the checks. 11 errors were planted on purpose, 11 are found.</li>
+<li>Each error becomes a query to send back to the site, with the row, the field and the reason.</li>
+<li>Each review goes into an audit trail. Its hash depends on the previous one.</li>
+<li>Someone replaces 11 errors with 0 in review 2: the chain breaks, and the check says so.</li>
+<li data-for="edit">Line 2 edited: the tool answers “audit trail altered at line 2”.</li>
+<li data-for="del">Line 2 deleted: review 3 no longer links to the one before, and it is detected.</li>
+<li data-for="last">Last line deleted: nothing is detected. This is a known limit; it needs an external proof.</li>
+</ol>
+<div class="try"><span>Cheat:</span><button type="button" data-step="3" data-option="edit">Edit no. 2</button><button type="button" data-step="3" data-option="del">Delete no. 2</button><button type="button" data-step="3" data-option="last">Delete the last one</button></div>
+<a class="mp4" href="/assets/anim/clinical-en.mp4" download>Download the video</a>
+</figure>
+<div class="code"><span class="c"># examples/study.yaml</span>
 sbp: { <span class="k">type</span>: number, <span class="k">min</span>: <span class="p">60</span>, <span class="k">max</span>: <span class="p">250</span> }
 rules:
   - { <span class="k">id</span>: CONSENT, <span class="k">left</span>: consent_date,
       <span class="k">op</span>: <span class="s">'&lt;='</span>, <span class="k">right</span>: visit_date }
 <span class="c">$ python checks.py review examples/vitals.csv ...</span>
-121 records, 11 queries (queries.csv)</div>
+121 records, 11 queries (queries.csv)</div></div>
     </article>
 
     <h3 class="subhead rv">Video game pipeline &amp; 3D tools</h3>
@@ -238,6 +377,7 @@ rules:
 
 <footer><div class="wrap"><span>© <span id="y"></span> Mohamed Chamseddine Douici</span><span>Built by hand · 0 framework · 100% green ✔</span></div></footer>
 
+<script src="/assets/anim.js" defer></script>
 <script>
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;

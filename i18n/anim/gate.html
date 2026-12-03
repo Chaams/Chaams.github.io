@@ -1,0 +1,22 @@
+<figure class="anim" data-anim="gate" data-repo-name="release-readiness-gate">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation : six exigences, leurs tests, et la décision de mise en production">
+<rect class="alarm" x="6" y="102" width="388" height="30" rx="8"/>
+<g class="req"><text class="m" x="62" y="26" data-ltr>REQ-LOGIN</text><text class="t mute" x="150" y="26">haute</text><circle class="dot good" cx="196" cy="21" r="4.5"/><circle class="dot good" cx="209" cy="21" r="4.5"/><circle class="dot good" cx="222" cy="21" r="4.5"/><circle class="dot good" cx="235" cy="21" r="4.5"/><circle class="dot good" cx="248" cy="21" r="4.5"/><circle class="dot good" cx="261" cy="21" r="4.5"/><text class="t good mark" x="382" y="26">✔</text></g>
+<g class="req"><text class="m" x="62" y="58" data-ltr>REQ-CHECKOUT</text><text class="t mute" x="150" y="58">haute</text><circle class="dot good" cx="196" cy="53" r="4.5"/><circle class="dot good" cx="209" cy="53" r="4.5"/><circle class="dot good" cx="222" cy="53" r="4.5"/><circle class="dot good" cx="235" cy="53" r="4.5"/><circle class="dot good" cx="248" cy="53" r="4.5"/><circle class="dot good" cx="261" cy="53" r="4.5"/><circle class="dot good" cx="274" cy="53" r="4.5"/><circle class="dot good" cx="287" cy="53" r="4.5"/><circle class="dot good" cx="300" cy="53" r="4.5"/><circle class="dot good" cx="313" cy="53" r="4.5"/><circle class="dot good" cx="326" cy="53" r="4.5"/><circle class="dot good" cx="339" cy="53" r="4.5"/><circle class="dot good" cx="352" cy="53" r="4.5"/><text class="t good mark" x="382" y="58">✔</text></g>
+<g class="req"><text class="m" x="62" y="90" data-ltr>REQ-RBAC</text><text class="t mute" x="150" y="90">haute</text><circle class="dot good" cx="196" cy="85" r="4.5"/><circle class="dot good" cx="209" cy="85" r="4.5"/><circle class="dot good" cx="222" cy="85" r="4.5"/><text class="t good mark" x="382" y="90">✔</text></g>
+<g class="req"><text class="m" x="62" y="122" data-ltr>REQ-INVOICE</text><text class="t mute" x="150" y="122">haute</text><circle class="dot kafka good" cx="196" cy="117" r="4.5"/><circle class="dot kafka good" cx="209" cy="117" r="4.5"/><circle class="dot kafka good" cx="222" cy="117" r="4.5"/><text class="t bad mark" x="382" y="122">✘</text><text class="t good late" x="382" y="122">✔</text></g>
+<g class="req"><text class="m" x="62" y="154" data-ltr>REQ-STOCK</text><text class="t mute" x="150" y="154">moyenne</text><circle class="dot good" cx="196" cy="149" r="4.5"/><circle class="dot good" cx="209" cy="149" r="4.5"/><circle class="dot good" cx="222" cy="149" r="4.5"/><circle class="dot good" cx="235" cy="149" r="4.5"/><text class="t good mark" x="382" y="154">✔</text></g>
+<g class="req"><text class="m" x="62" y="186" data-ltr>REQ-A11Y</text><text class="t mute" x="150" y="186">moyenne</text><circle class="dot good" cx="196" cy="181" r="4.5"/><circle class="dot good" cx="209" cy="181" r="4.5"/><circle class="dot skip" cx="222" cy="181" r="4.5"/><text class="t warn mark" x="382" y="186">!</text></g>
+<g class="verdict nogo" data-ltr><rect x="110" y="214" width="180" height="50" rx="12"/><text x="200" y="246">NO-GO</text></g>
+<g class="verdict risks" data-ltr><rect x="90" y="214" width="220" height="50" rx="12"/><text x="200" y="246">GO WITH RISKS</text></g>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>Six exigences de mon framework QA, avec leur criticité. Les niveaux sont un exemple.</li>
+<li>Le rapport de CI relie chaque test à son exigence : 28 réussis, 1 ignoré.</li>
+<li>Tout est vert, mais aucun test ne prouve la facturation. Réponse : NO-GO.</li>
+<li>J'ajoute un rapport Kafka simulé, avec ses trois tests réussis : GO WITH RISKS. Le test ignoré reste signalé.</li>
+</ol>
+<div class="try"><span>Rapport Kafka :</span><button type="button" data-step="2" data-option="without">Absent</button><button type="button" data-step="3" data-option="with">Présent (simulé)</button></div>
+<a class="mp4" href="/assets/anim/gate-{lang}.mp4" download>Télécharger la vidéo</a>
+</figure>

@@ -16,3 +16,8 @@ python i18n/build.py
 ```
 
 Le script s'arrête et affiche la liste si un texte n'est pas traduit.
+
+## Project animations
+- `i18n/anim/*.html`: one figure per project, with its drawing, captions and buttons. Texts go through `strings.txt` like the rest.
+- `assets/anim.js`: the player and the scenes. Figures come from the repositories of the projects, not from estimates.
+- `assets/anim/*.mp4`: the same animations as square videos. After a change, serve the site on port 8899 and run `node i18n/film.mjs` (Chrome and ffmpeg needed).

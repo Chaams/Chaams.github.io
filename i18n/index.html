@@ -121,63 +121,75 @@
     </article>
     <article class="proj rv">
       <div><span class="n">PROJET 02 · AGENTS</span><h3>Système multi-agents LangGraph + MCP</h3><p>Planner, generator, runner et analyst orchestrés par un graphe LangGraph, avec validation humaine avant exécution. Les outils sont exposés via un serveur MCP utilisable depuis Claude ou un IDE.</p><div class="tags" style="margin-bottom:18px"><span>LangGraph</span><span>MCP</span><span>Python</span><span>pytest</span></div><a class="more" data-repo="multi-agent-langgraph-mcp" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
-      <div class="code"><span class="c"># src/graph.py</span>
+      <div class="side">
+<!--anim agents-->
+<div class="code"><span class="c"># src/graph.py</span>
 g = StateGraph(QAState)
 <span class="k">for</span> name, fn <span class="k">in</span> [(<span class="s">"planner"</span>, planner), (<span class="s">"generator"</span>, generator),
                  (<span class="s">"runner"</span>, runner), (<span class="s">"analyst"</span>, analyst)]:
     g.add_node(name, fn)
 g.add_edge(START, <span class="s">"planner"</span>)  <span class="c"># ... -> analyst -> END</span>
 <span class="k">return</span> g.compile(interrupt_before=[<span class="s">"runner"</span>])
-<span class="p">✔ revue humaine avant exécution</span></div>
+<span class="p">✔ revue humaine avant exécution</span></div></div>
     </article>
 <article class="proj rv">
       <div><span class="n">PROJET 03 · QA AUTOMATION</span><h3>Framework QA : E2E, API, Kafka et performance</h3><p>Le framework teste sa propre application : E2E sur trois navigateurs, accessibilité WCAG A/AA, contrats d'API, sécurité (authentification, IDOR, mass assignment), flux Kafka et charge k6 avec seuils, dans GitHub Actions. Limite connue : le test d'accessibilité est ignoré sur Firefox.</p><div class="tags" style="margin-bottom:18px"><span>Playwright</span><span>TypeScript</span><span>Kafka</span><span>k6</span><span>GitHub Actions</span></div><a class="more" data-repo="qa-automation-framework" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
-      <div class="code"><span class="c">// tests/e2e/checkout.spec.ts</span>
+      <div class="side">
+<!--anim kafka-->
+<div class="code"><span class="c">// tests/e2e/checkout.spec.ts</span>
 <span class="k">await</span> shop.signIn(<span class="s">'alice'</span>);
 <span class="k">await</span> shop.add(<span class="s">'Brake pads'</span>);
 <span class="k">await</span> shop.placeOrder.click();
 <span class="c">// perf/load.k6.js</span>
 <span class="s">'http_req_duration{name:create_order}'</span>:
-  [<span class="s">'p(95)&lt;200'</span>, <span class="s">'p(99)&lt;500'</span>]</div>
+  [<span class="s">'p(95)&lt;200'</span>, <span class="s">'p(99)&lt;500'</span>]</div></div>
     </article>
 <article class="proj rv">
       <div><span class="n">PROJET 04 · UNREAL ENGINE</span><h3>Gameplay Unreal Engine et tests automatisés</h3><p>Composant de santé en C++ (dégâts, soins, mort, événement) utilisable depuis les Blueprints, avec tests d'automatisation Unreal et script d'exécution en ligne de commande pour la CI.</p><div class="tags" style="margin-bottom:18px"><span>Unreal Engine</span><span>C++</span><span>Automation Tests</span></div><a class="more" data-repo="unreal-gameplay-automation" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
-      <div class="code"><span class="c">// HealthComponentTest.cpp</span>
+      <div class="side">
+<!--anim health-->
+<div class="code"><span class="c">// HealthComponentTest.cpp</span>
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHealthDeathTest,
     <span class="s">"MyGame.Gameplay.Health.Death"</span>, ...)
 Health-&gt;ApplyDamage(<span class="p">999.f</span>);
-TestTrue(<span class="s">"le personnage est mort"</span>, Health-&gt;IsDead());</div>
+TestTrue(<span class="s">"le personnage est mort"</span>, Health-&gt;IsDead());</div></div>
     </article>
 
     <article class="proj rv">
       <div><span class="n">PROJET 05 · DÉCISION DE RELEASE</span><h3>GO ou NO-GO, avec les preuves</h3><p>Une décision de mise en production tirée des rapports JUnit, des exigences et des défauts ouverts dans GitHub Issues. Une exigence sans test réussi ne compte pas comme verte, un résultat trop ancien non plus, et chaque dérogation porte un nom et une date d'expiration.</p><p>Essayé sur un rapport de CI de mon framework QA : tous les tests exécutés réussissent, et la réponse est NO-GO. Les tests Kafka tournent dans un autre job qui n'exporte pas son rapport, donc rien n'y prouve la facturation.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>JUnit</span><span>GitHub Action</span><span>Traçabilité</span></div><a class="more" data-repo="release-readiness-gate" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
-      <div class="code"><span class="c">$ python readiness.py --junit examples/junit.xml ...</span>
+      <div class="side">
+<!--anim gate-->
+<div class="code"><span class="c">$ python readiness.py --junit examples/junit.xml ...</span>
 <span style="color:var(--fail)">Release decision: NO-GO</span>
 5/6 requirements proven
 100.0 % of 28 executed tests passed (1 skipped)
 
 <span style="color:var(--fail)">BLOCKS</span>  REQ-INVOICE  no passing test proves it
-<span class="s">risk</span>    REQ-A11Y     1 skipped test(s)</div>
+<span class="s">risk</span>    REQ-A11Y     1 skipped test(s)</div></div>
     </article>
     <article class="proj rv">
       <div><span class="n">PROJET 06 · SÉLECTION DE TESTS</span><h3>Lancer les bons tests, et mesurer le risque</h3><p>L'outil relie chaque fonction Python aux tests qui l'exécutent, puis ne lance que ceux touchés par une modification. Dès que l'effet est incertain (configuration, constante, fixture partagée), il relance tout.</p><p>Pour vérifier qu'il n'oublie rien, j'injecte des bugs un par un. Sur Qistas (118 tests), la suite complète en détecte 40 sur 60 sous Windows et 38 sur 60 en CI Linux. La sélection n'en manque aucun, en lançant en moyenne 15 % des tests. Le README explique l'écart entre les deux machines et les limites d'un petit échantillon.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>pytest</span><span>coverage.py</span><span>AST</span><span>Mutation testing</span></div><a class="more" data-repo="test-impact-analysis" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
-      <div class="code"><span class="c">$ python evaluate.py --limit 60 --seed 1</span>
+      <div class="side">
+<!--anim tests-->
+<div class="code"><span class="c">$ python evaluate.py --limit 60 --seed 1</span>
                      Windows   Linux
 bugs injected             60      60
 caught by full suite      40      38
 missed by selection <span class="p">       0       0</span>
 average tests run   <span class="p">  15.2 %  15.2 %</span>
-<span class="c"># Qistas, commit 7d16025, 118 tests</span></div>
+<span class="c"># Qistas, commit 7d16025, 118 tests</span></div></div>
     </article>
     <article class="proj rv">
       <div><span class="n">PROJET 07 · DONNÉES CLINIQUES</span><h3>Contrôles de saisie pour études cliniques</h3><p>Un formulaire décrit en YAML, un export CSV, et la liste des questions à renvoyer au centre : type, limites, dates, règles entre champs, doublons. Chaque revue est inscrite dans un journal chaîné par SHA-256, qui signale une ligne modifiée ou supprimée au milieu.</p><p>Prototype sur données synthétiques : 121 lignes, 11 erreurs placées exprès, 11 trouvées, aucune fausse alerte. Jamais utilisé dans une étude réelle, et pas un système validé.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>Qualité des données</span><span>Piste d'audit</span></div><a class="more" data-repo="clinical-edit-checks" href="#" target="_blank" rel="noopener">Voir le dépôt ↗</a></div>
-      <div class="code"><span class="c"># examples/study.yaml</span>
+      <div class="side">
+<!--anim clinical-->
+<div class="code"><span class="c"># examples/study.yaml</span>
 sbp: { <span class="k">type</span>: number, <span class="k">min</span>: <span class="p">60</span>, <span class="k">max</span>: <span class="p">250</span> }
 rules:
   - { <span class="k">id</span>: CONSENT, <span class="k">left</span>: consent_date,
       <span class="k">op</span>: <span class="s">'&lt;='</span>, <span class="k">right</span>: visit_date }
 <span class="c">$ python checks.py review examples/vitals.csv ...</span>
-121 records, 11 queries (queries.csv)</div>
+121 records, 11 queries (queries.csv)</div></div>
     </article>
 
     <h3 class="subhead rv">Pipeline jeu vidéo &amp; outils 3D</h3>
@@ -234,6 +246,7 @@ rules:
 
 <footer><div class="wrap"><span>© <span id="y"></span> Mohamed Chamseddine Douici</span><span>Construit à la main · 0 framework · 100% vert ✔</span></div></footer>
 
+<script src="/assets/anim.js" defer></script>
 <script>
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;

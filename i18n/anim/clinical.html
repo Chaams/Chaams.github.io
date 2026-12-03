@@ -1,0 +1,23 @@
+<figure class="anim" data-anim="clinical" data-repo-name="clinical-edit-checks">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation : 121 lignes contrôlées, 11 erreurs trouvées, puis un journal que l'on tente de modifier">
+<g class="sheet"><g class="dots" transform="translate(15 16)"></g>
+<text class="big bad sum" x="62" y="196" data-ltr>11</text><text class="t mute" x="62" y="226">erreurs</text>
+<g class="query"><text class="m bad" x="180" y="160" data-ltr>12O</text><text class="t" x="300" y="160">lettre O, pas zéro</text></g><g class="query"><text class="m bad" x="180" y="196" data-ltr>1200</text><text class="t" x="300" y="196">tension impossible</text></g><g class="query"><text class="m bad" x="180" y="232" data-ltr>31/01/2026</text><text class="t" x="300" y="232">mauvais format</text></g></g>
+<g class="chainlog"><path class="link" d="M124 120H146"/><path class="link" d="M254 120H276"/>
+<g class="block"><rect x="14" y="76" width="110" height="88" rx="10"/><text class="t" x="69" y="106">Revue 1</text><text class="m" x="69" y="140" data-ltr>6ba77c…</text></g><g class="block"><rect x="146" y="76" width="108" height="88" rx="10"/><text class="t" x="200" y="106">Revue 2</text><text class="m" x="200" y="140" data-ltr>c33501…</text></g><g class="block"><rect x="276" y="76" width="110" height="88" rx="10"/><text class="t" x="331" y="106">Revue 3</text><text class="m" x="331" y="140" data-ltr>9c6cbb…</text></g>
+<text class="m bad edited" x="200" y="60" data-ltr>queries: 11 → 0</text>
+<text class="t bad broken" x="200" y="216">Journal altéré à la ligne 2</text><text class="t good intact" x="200" y="216">Chaîne intacte</text></g>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>121 lignes synthétiques passent dans les contrôles. 11 erreurs y étaient placées exprès, 11 sont trouvées.</li>
+<li>Chaque erreur devient une question à renvoyer au centre, avec la ligne, le champ et la raison.</li>
+<li>Chaque revue entre dans un journal. Son empreinte dépend de la précédente.</li>
+<li>Quelqu'un remplace 11 erreurs par 0 dans la revue 2 : la chaîne casse, la vérification le dit.</li>
+<li data-for="edit">Ligne 2 modifiée : l'outil répond « journal altéré à la ligne 2 ».</li>
+<li data-for="del">Ligne 2 supprimée : la revue 3 ne s'accroche plus à la précédente, c'est détecté.</li>
+<li data-for="last">Dernière ligne supprimée : rien n'est détecté. C'est une limite connue, il faut une preuve externe.</li>
+</ol>
+<div class="try"><span>Tricher :</span><button type="button" data-step="3" data-option="edit">Modifier la 2</button><button type="button" data-step="3" data-option="del">Supprimer la 2</button><button type="button" data-step="3" data-option="last">Supprimer la dernière</button></div>
+<a class="mp4" href="/assets/anim/clinical-{lang}.mp4" download>Télécharger la vidéo</a>
+</figure>

@@ -92,6 +92,28 @@
   <div class="wrap">
     <h2 class="rv">From the 3D model to the <em>engine</em>.</h2>
     <p class="lead rv">What really ran, and what is left to do.</p>
+    <div class="solo rv">
+<figure class="anim" data-anim="pipeline" data-repo-name="ai-gamedev-orchestrator">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation: a barrel goes from Blender to Unreal, and goes back when its name is refused">
+<path class="wire" d="M118 102H148M252 102H282"/>
+<g class="node"><rect x="14" y="80" width="104" height="44" rx="10"/><text x="66" y="107" data-ltr>Blender</text></g><g class="node"><rect x="148" y="80" width="104" height="44" rx="10"/><text x="200" y="107">validation</text></g><g class="node"><rect x="282" y="80" width="104" height="44" rx="10"/><text x="334" y="107" data-ltr>Unreal</text></g>
+<g class="loop"><path d="M200 76C190 34 76 34 66 72M60 62L66 74L76 66"/><text class="t" x="133" y="30">name fixed</text></g>
+<g class="barrel"><path d="M-19 -22C-19 -30 19 -30 19 -22V22C19 30 -19 30 -19 22ZM-19 -8C-10 -3 10 -3 19 -8M-19 10C-10 15 10 15 19 10M-19 -22C-10 -16 10 -16 19 -22"/><text class="m name" y="50" data-ltr>oil barrel</text></g>
+<text class="t bad refused" x="200" y="262">missing prefix</text><text class="t good passed" x="200" y="262">valid</text><text class="t bad heavy" x="200" y="150">too many triangles: rejected</text>
+<text class="t good done" x="334" y="62">imported</text>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>The brief asks for a barrel. The orchestrator drives Blender through MCP, and Blender generates the model.</li>
+<li>Validation refuses the name: the prefix Unreal projects expect is missing.</li>
+<li>The name is fixed automatically, Blender generates again, validation passes. Three attempts at most.</li>
+<li>Unreal imports the model. Real run: 64 s, two attempts, Blender 4.1 and Unreal 5.4.</li>
+<li data-for="heavy">Too many triangles cannot be fixed by renaming: the model is rejected and never reaches Unreal.</li>
+</ol>
+<div class="try"><span>Your turn:</span><button type="button" data-step="1" data-option="heavy">Too many triangles</button></div>
+<a class="mp4" href="/assets/anim/pipeline-en.mp4" download>Download the video</a>
+</figure>
+    </div>
     <ol class="chain rv">
       <li><h3>Blender</h3><p>Model, materials and light written in Python, rendered headless.</p><span class="ok">● Run</span></li>
       <li><h3>ComfyUI</h3><p>LTX-Video 2B running locally: 12 to 25 s per 4 s shot on a laptop RTX 4070.</p><span class="ok">● Run</span></li>
@@ -139,6 +161,7 @@
 
 <footer><div class="wrap"><span>© <span id="y"></span> Mohamed Chamseddine Douici</span><a href="/en/">Back to the portfolio</a></div></footer>
 
+<script src="/assets/anim.js" defer></script>
 <script>
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const root=document.documentElement;

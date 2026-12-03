@@ -1,0 +1,24 @@
+<figure class="anim" data-anim="agents" data-repo-name="multi-agent-langgraph-mcp">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation : un ticket traverse quatre agents, avec un arrêt avant l'exécution">
+<path class="wire" d="M20 37H392"/>
+<g data-ltr><g class="node"><rect x="20" y="20" width="78" height="34" rx="8"/><text x="59" y="42">planner</text></g><g class="node"><rect x="118" y="20" width="78" height="34" rx="8"/><text x="157" y="42">generator</text></g><g class="node"><rect x="216" y="20" width="78" height="34" rx="8"/><text x="255" y="42">runner</text></g><g class="node"><rect x="314" y="20" width="78" height="34" rx="8"/><text x="353" y="42">analyst</text></g></g>
+<g class="door"><path d="M206 8V66"/><text class="t" x="206" y="84">validation humaine</text></g>
+<circle class="token" r="6"/>
+<rect class="panel" x="20" y="100" width="372" height="164" rx="12"/>
+<g class="paper"><text class="t mute" x="206" y="130">Ticket : connexion</text><text class="t" x="206" y="168">1. Cas nominal</text><text class="t" x="206" y="198">2. Valeur vide</text><text class="t" x="206" y="228">3. Accès non autorisé</text></g>
+<g class="paper" data-ltr><text class="m" x="206" y="150">def test_scenario_1(): ...</text><text class="m" x="206" y="186">def test_scenario_2(): ...</text><text class="m" x="206" y="222">def test_scenario_3(): ...</text></g>
+<g class="paper"><path class="hold" d="M192 136V184M220 136V184"/><text class="t" x="206" y="228">En attente de votre accord</text></g>
+<g class="paper"><text class="big good" x="206" y="180">3 / 3</text><text class="t" x="206" y="222">tests réussis, rapport écrit</text></g>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>Le planner lit un ticket et en tire trois scénarios : nominal, valeur vide, accès refusé.</li>
+<li>Le generator écrit un squelette pytest par scénario. Sans clé API, ces étapes suivent des règles fixes ; un LLM peut les remplacer.</li>
+<li>Le graphe s'arrête avant le runner. Un humain lit les tests avant toute exécution.</li>
+<li>Une fois validés, les tests tournent et l'analyst résume le résultat.</li>
+<li data-for="no">Sans accord, le graphe reste en pause : le runner n'est jamais appelé.</li>
+<li data-for="yes">Accord donné : le graphe reprend là où il s'était arrêté.</li>
+</ol>
+<div class="try"><span>À vous :</span><button type="button" data-step="3" data-option="yes">Valider</button><button type="button" data-step="3" data-option="no">Ne pas valider</button></div>
+<a class="mp4" href="/assets/anim/agents-{lang}.mp4" download>Télécharger la vidéo</a>
+</figure>

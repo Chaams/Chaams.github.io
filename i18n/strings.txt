@@ -302,3 +302,105 @@ tester ¦ test ¦ اختباره
 ? ¦ ⌫? ¦ ⌫؟
 Mon parcours ¦ My experience ¦ مسيرتي
 Retour au portfolio ¦ Back to the portfolio ¦ العودة إلى الملف المهني
+
+# --- project animations (i18n/anim)
+À vous : ¦ Your turn: ¦ جرّب بنفسك:
+Télécharger la vidéo ¦ Download the video ¦ تنزيل الفيديو
+Animation : un ticket traverse quatre agents, avec un arrêt avant l'exécution ¦ Animation: a ticket goes through four agents, with a stop before execution ¦ رسم متحرك: تذكرة تمر عبر أربعة وكلاء مع توقف قبل التنفيذ
+validation humaine ¦ human approval ¦ موافقة بشرية
+Ticket : connexion ¦ Ticket: sign in ¦ التذكرة: تسجيل الدخول
+1. Cas nominal ¦ 1. Normal case ¦ 1. الحالة العادية
+2. Valeur vide ¦ 2. Empty value ¦ 2. قيمة فارغة
+3. Accès non autorisé ¦ 3. Access denied ¦ 3. دخول غير مصرح به
+En attente de votre accord ¦ Waiting for your approval ¦ في انتظار موافقتك
+tests réussis, rapport écrit ¦ tests passed, report written ¦ اختبارات ناجحة، والتقرير جاهز
+Le planner lit un ticket et en tire trois scénarios : nominal, valeur vide, accès refusé. ¦ The planner reads a ticket and turns it into three scenarios: normal, empty value, access denied. ¦ يقرأ المخطِّط التذكرة ويستخرج منها ثلاثة سيناريوهات: عادي، وقيمة فارغة، ودخول مرفوض.
+Le generator écrit un squelette pytest par scénario. Sans clé API, ces étapes suivent des règles fixes ; un LLM peut les remplacer. ¦ The generator writes one pytest skeleton per scenario. Without an API key these steps follow fixed rules; an LLM can replace them. ¦ يكتب المولِّد هيكل اختبار pytest لكل سيناريو. من دون مفتاح API تتبع هذه الخطوات قواعد ثابتة، ويمكن لنموذج لغوي أن يحل محلها.
+Le graphe s'arrête avant le runner. Un humain lit les tests avant toute exécution. ¦ The graph stops before the runner. A human reads the tests before anything runs. ¦ يتوقف المخطط قبل المنفِّذ، ويقرأ إنسان الاختبارات قبل أي تنفيذ.
+Une fois validés, les tests tournent et l'analyst résume le résultat. ¦ Once approved, the tests run and the analyst sums up the result. ¦ بعد الموافقة تُنفَّذ الاختبارات ويلخص المحلِّل النتيجة.
+Sans accord, le graphe reste en pause : le runner n'est jamais appelé. ¦ Without approval the graph stays paused: the runner is never called. ¦ من دون موافقة يبقى المخطط متوقفًا، ولا يُستدعى المنفِّذ أبدًا.
+Accord donné : le graphe reprend là où il s'était arrêté. ¦ Approved: the graph resumes where it stopped. ¦ تمت الموافقة: يستأنف المخطط من حيث توقف.
+Valider ¦ Approve ¦ موافقة
+Ne pas valider ¦ Do not approve ¦ عدم الموافقة
+Animation : trois événements de commande passent dans Kafka jusqu'à la facture ou la file d'erreurs ¦ Animation: order events go through Kafka to the invoice or to the dead-letter topic ¦ رسم متحرك: أحداث الطلبات تمر عبر Kafka إلى الفاتورة أو إلى قائمة الأخطاء
+déjà facturé, ignoré ¦ already invoiced, ignored ¦ سبقت فوترته، يُتجاهل
+✔ une commande, une facture ¦ ✔ one order, one invoice ¦ ✔ طلب واحد، فاتورة واحدة
+✔ un doublon ne refacture pas ¦ ✔ a duplicate is not invoiced again ¦ ✔ التكرار لا يُفوتر مرتين
+✔ une erreur ne bloque pas la suite ¦ ✔ an error does not block the next one ¦ ✔ الخطأ لا يوقف ما بعده
+Une commande arrive dans Kafka. Le service émet une facture, et le test vérifie le montant exact. ¦ An order reaches Kafka. The service issues an invoice, and the test checks the exact amount. ¦ يصل طلب إلى Kafka فتصدر الخدمة فاتورة، ويتحقق الاختبار من المبلغ بدقة.
+Le même événement est envoyé deux fois. Une seule facture doit sortir. ¦ The same event is sent twice. Only one invoice must come out. ¦ يُرسل الحدث نفسه مرتين، ويجب أن تصدر فاتورة واحدة فقط.
+Un message illisible part dans la file d'erreurs, et la commande suivante est facturée quand même. ¦ An unreadable message goes to the dead-letter topic, and the next order is still invoiced. ¦ تذهب الرسالة غير المقروءة إلى قائمة الأخطاء، ويُفوتر الطلب التالي رغم ذلك.
+Trois tests, joués contre un vrai broker Kafka. ¦ Three tests, run against a real Kafka broker. ¦ ثلاثة اختبارات تُنفَّذ على وسيط Kafka حقيقي.
+Commande ¦ Order ¦ طلب
+Doublon ¦ Duplicate ¦ تكرار
+Message illisible ¦ Unreadable message ¦ رسالة غير مقروءة
+Animation : la barre de vie d'un personnage réagit aux dégâts et aux soins ¦ Animation: a character's health bar reacts to damage and healing ¦ رسم متحرك: شريط حياة الشخصية يتفاعل مع الضرر والعلاج
+appel ignoré ¦ call ignored ¦ استدعاء مُتجاهَل
+30 points de dégâts retirent 30 points de vie. Le test vérifie qu'il en reste 70. ¦ 30 points of damage remove 30 health points. The test checks that 70 are left. ¦ ضرر بمقدار 30 ينقص 30 نقطة حياة، ويتحقق الاختبار من بقاء 70.
+Un dégât négatif ne doit pas soigner : l'appel est ignoré. ¦ Negative damage must not heal: the call is ignored. ¦ الضرر السالب يجب ألا يعالج: يُتجاهل الاستدعاء.
+Le soin est plafonné : +1000 ramène à 100, jamais au-dessus. ¦ Healing is capped: +1000 goes back to 100, never above. ¦ للعلاج سقف: 1000 نقطة تعيد الحياة إلى 100 لا أكثر.
+À zéro, l'événement de mort part une fois. Un soin ne ressuscite pas le personnage. ¦ At zero the death event fires once. Healing does not bring the character back. ¦ عند الصفر يُطلق حدث الموت مرة واحدة، والعلاج لا يعيد الشخصية إلى الحياة.
+Vous jouez avec les règles du composant C++, réécrites pour cette page. ¦ You are playing with the rules of the C++ component, rewritten for this page. ¦ أنت تجرب قواعد مكوّن C++ بعد إعادة كتابتها لهذه الصفحة.
+Le soin s'arrête à 100, et n'a aucun effet sur un mort. ¦ Healing stops at 100 and does nothing for a dead character. ¦ يتوقف العلاج عند 100، ولا أثر له على شخصية ميتة.
+La vie ne passe jamais sous zéro. ¦ Health never goes below zero. ¦ لا تنزل الحياة تحت الصفر أبدًا.
+Dégâts 30 ¦ Damage 30 ¦ ضرر 30
+Soin 50 ¦ Heal 50 ¦ علاج 50
+Dégâts 999 ¦ Damage 999 ¦ ضرر 999
+Recommencer ¦ Start again ¦ إعادة
+Animation : 118 tests, dont seuls ceux touchés par une modification s'allument ¦ Animation: 118 tests, and only those affected by a change light up ¦ رسم متحرك: 118 اختبارًا، ولا يضيء منها إلا ما يتأثر بالتعديل
+tests reliés aux fonctions qu'ils exécutent ¦ tests linked to the functions they run ¦ اختبارًا مرتبطًا بالدوال التي ينفذها
+tests à lancer ¦ tests to run ¦ اختبارات يجب تنفيذها
+bugs détectés, aucun manqué par la sélection ¦ bugs caught, none missed by the selection ¦ أخطاء مكتشفة، ولم يفت الاختيارَ أيٌّ منها
+Une première exécution complète note quel test passe par quelle fonction. Ici, les 118 tests de Qistas. ¦ A first full run records which test goes through which function. Here, the 118 tests of Qistas. ¦ يسجل تنفيذ كامل أول أي اختبار يمر بأي دالة. هنا اختبارات Qistas وعددها 118.
+Je modifie une fonction : seuls les tests qui l'exécutent repartent, plus ceux que l'outil ne sait pas tracer. ¦ I change one function: only the tests that run it start again, plus those the tool cannot trace. ¦ أعدّل دالة واحدة: لا يعاد إلا تنفيذ الاختبارات التي تمر بها، مع تلك التي لا تستطيع الأداة تتبعها.
+Cette fonction sert à une fixture partagée. L'effet est incertain, donc tout est relancé. ¦ This function is used by a shared fixture. The effect is uncertain, so everything runs again. ¦ هذه الدالة تستخدمها fixture مشتركة. الأثر غير مؤكد، لذلك يُعاد تنفيذ كل شيء.
+60 bugs injectés sous Windows : la suite complète en trouve 40, la sélection les mêmes 40, avec 15 % des tests en moyenne. En CI Linux, 38 et 38. ¦ 60 bugs injected on Windows: the full suite catches 40, the selection the same 40, with 15% of the tests on average. In Linux CI, 38 and 38. ¦ 60 خطأً محقونًا على Windows: تكتشف المجموعة الكاملة 40، ويكتشف الاختيار الـ40 نفسها، بنسبة 15% من الاختبارات في المتوسط. أما على Linux في CI فالنتيجة 38 و38.
+29 tests sur 118, soit 25 %. ¦ 29 tests out of 118, or 25%. ¦ 29 اختبارًا من 118، أي 25%.
+18 tests sur 118, soit 15 %. ¦ 18 tests out of 118, or 15%. ¦ 18 اختبارًا من 118، أي 15%.
+12 tests sur 118, soit 10 %. ¦ 12 tests out of 118, or 10%. ¦ 12 اختبارًا من 118، أي 10%.
+118 tests sur 118 : dans le doute, aucun raccourci. ¦ 118 tests out of 118: when in doubt, no shortcut. ¦ 118 من 118: عند الشك لا اختصار.
+Modifier : ¦ Change: ¦ عدّل:
+Animation : 121 lignes contrôlées, 11 erreurs trouvées, puis un journal que l'on tente de modifier ¦ Animation: 121 rows checked, 11 errors found, then an audit trail someone tries to change ¦ رسم متحرك: فحص 121 سطرًا وإيجاد 11 خطأً، ثم محاولة تعديل السجل
+erreurs ¦ errors ¦ أخطاء
+lettre O, pas zéro ¦ letter O, not zero ¦ حرف O وليس صفرًا
+tension impossible ¦ impossible pressure ¦ ضغط مستحيل
+mauvais format ¦ wrong format ¦ صيغة خاطئة
+Revue 1 ¦ Review 1 ¦ المراجعة 1
+Revue 2 ¦ Review 2 ¦ المراجعة 2
+Revue 3 ¦ Review 3 ¦ المراجعة 3
+Journal altéré à la ligne 2 ¦ Audit trail altered at line 2 ¦ السجل معدَّل عند السطر 2
+Chaîne intacte ¦ Chain intact ¦ السلسلة سليمة
+121 lignes synthétiques passent dans les contrôles. 11 erreurs y étaient placées exprès, 11 sont trouvées. ¦ 121 synthetic rows go through the checks. 11 errors were planted on purpose, 11 are found. ¦ يمر 121 سطرًا من بيانات اصطناعية عبر الفحوص. وُضع فيها 11 خطأً عمدًا، وعُثر عليها كلها.
+Chaque erreur devient une question à renvoyer au centre, avec la ligne, le champ et la raison. ¦ Each error becomes a query to send back to the site, with the row, the field and the reason. ¦ يتحول كل خطأ إلى استفسار يُرسل إلى المركز، مع السطر والحقل والسبب.
+Chaque revue entre dans un journal. Son empreinte dépend de la précédente. ¦ Each review goes into an audit trail. Its hash depends on the previous one. ¦ تُسجَّل كل مراجعة في سجل، وتعتمد بصمتها على بصمة ما قبلها.
+Quelqu'un remplace 11 erreurs par 0 dans la revue 2 : la chaîne casse, la vérification le dit. ¦ Someone replaces 11 errors with 0 in review 2: the chain breaks, and the check says so. ¦ يستبدل أحدهم 11 خطأً بصفر في المراجعة 2: تنكسر السلسلة ويكشف التحقق ذلك.
+Ligne 2 modifiée : l'outil répond « journal altéré à la ligne 2 ». ¦ Line 2 edited: the tool answers “audit trail altered at line 2”. ¦ عُدِّل السطر 2: تجيب الأداة بأن السجل معدَّل عند السطر 2.
+Ligne 2 supprimée : la revue 3 ne s'accroche plus à la précédente, c'est détecté. ¦ Line 2 deleted: review 3 no longer links to the one before, and it is detected. ¦ حُذف السطر 2: لم تعد المراجعة 3 متصلة بما قبلها، فيُكتشف الأمر.
+Dernière ligne supprimée : rien n'est détecté. C'est une limite connue, il faut une preuve externe. ¦ Last line deleted: nothing is detected. This is a known limit; it needs an external proof. ¦ حُذف السطر الأخير: لا يُكتشف شيء. هذا حدّ معروف ويحتاج إلى دليل خارجي.
+Tricher : ¦ Cheat: ¦ حاول الغش:
+Modifier la 2 ¦ Edit no. 2 ¦ تعديل 2
+Supprimer la 2 ¦ Delete no. 2 ¦ حذف 2
+Supprimer la dernière ¦ Delete the last one ¦ حذف الأخيرة
+Animation : six exigences, leurs tests, et la décision de mise en production ¦ Animation: six requirements, their tests, and the release decision ¦ رسم متحرك: ستة متطلبات واختباراتها وقرار الإصدار
+haute ¦ high ¦ عالية
+moyenne ¦ medium ¦ متوسطة
+Six exigences de mon framework QA, avec leur criticité. Les niveaux sont un exemple. ¦ Six requirements of my QA framework, with their criticality. The levels are an example. ¦ ستة متطلبات من إطار الاختبار الخاص بي مع درجة أهميتها. الدرجات مثال فقط.
+Le rapport de CI relie chaque test à son exigence : 28 réussis, 1 ignoré. ¦ The CI report links each test to its requirement: 28 passed, 1 skipped. ¦ يربط تقرير CI كل اختبار بمتطلبه: 28 ناجحًا و1 متجاوَز.
+Tout est vert, mais aucun test ne prouve la facturation. Réponse : NO-GO. ¦ Everything is green, but no test proves invoicing. Answer: NO-GO. ¦ كل شيء أخضر، لكن لا اختبار يثبت الفوترة. الجواب: NO-GO.
+J'ajoute un rapport Kafka simulé, avec ses trois tests réussis : GO WITH RISKS. Le test ignoré reste signalé. ¦ I add a simulated Kafka report with its three tests passed: GO WITH RISKS. The skipped test is still reported. ¦ أضيف تقرير Kafka مُحاكى باختباراته الثلاثة الناجحة: GO WITH RISKS. ويبقى الاختبار المتجاوَز مذكورًا.
+Rapport Kafka : ¦ Kafka report: ¦ تقرير Kafka:
+Absent ¦ Missing ¦ غائب
+Présent (simulé) ¦ Present (simulated) ¦ موجود (مُحاكى)
+Animation : un baril va de Blender à Unreal, et revient en arrière quand son nom est refusé ¦ Animation: a barrel goes from Blender to Unreal, and goes back when its name is refused ¦ رسم متحرك: برميل ينتقل من Blender إلى Unreal ويعود حين يُرفض اسمه
+validation ¦ validation ¦ التحقق
+nom corrigé ¦ name fixed ¦ صُحِّح الاسم
+préfixe manquant ¦ missing prefix ¦ البادئة ناقصة
+conforme ¦ valid ¦ مطابق
+trop de triangles : rejeté ¦ too many triangles: rejected ¦ مثلثات كثيرة: مرفوض
+importé ¦ imported ¦ تم الاستيراد
+Le brief demande un baril. L'orchestrateur pilote Blender par MCP, qui génère le modèle. ¦ The brief asks for a barrel. The orchestrator drives Blender through MCP, and Blender generates the model. ¦ يطلب الملخص برميلًا، فيقود المنسق Blender عبر MCP ليولد المجسم.
+La validation refuse le nom : il manque le préfixe attendu par Unreal. ¦ Validation refuses the name: the prefix Unreal projects expect is missing. ¦ يرفض التحقق الاسم: البادئة المتوقعة في Unreal ناقصة.
+Le nom est corrigé tout seul, Blender régénère, la validation passe. Trois tentatives au plus. ¦ The name is fixed automatically, Blender generates again, validation passes. Three attempts at most. ¦ يُصحَّح الاسم تلقائيًا، ويعيد Blender التوليد، وينجح التحقق. ثلاث محاولات على الأكثر.
+Unreal importe le modèle. Exécution réelle : 64 s, deux tentatives, Blender 4.1 et Unreal 5.4. ¦ Unreal imports the model. Real run: 64 s, two attempts, Blender 4.1 and Unreal 5.4. ¦ يستورد Unreal المجسم. تنفيذ فعلي: 64 ثانية، محاولتان، Blender 4.1 وUnreal 5.4.
+Un excès de triangles ne se corrige pas en renommant : le modèle est rejeté et n'arrive jamais dans Unreal. ¦ Too many triangles cannot be fixed by renaming: the model is rejected and never reaches Unreal. ¦ كثرة المثلثات لا تُصلَح بتغيير الاسم: يُرفض المجسم ولا يصل إلى Unreal أبدًا.
+Trop de triangles ¦ Too many triangles ¦ مثلثات كثيرة

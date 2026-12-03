@@ -1,0 +1,23 @@
+<figure class="anim" data-anim="health" data-repo-name="unreal-gameplay-automation">
+<svg viewBox="0 0 400 280" role="img" aria-label="Animation : la barre de vie d'un personnage réagit aux dégâts et aux soins">
+<text class="m call" x="200" y="34" data-ltr>MaxHealth = 100.f</text>
+<path class="wire" d="M60 146H340"/>
+<g class="actor"><circle cy="-66" r="13"/><path d="M0 -50V-22M0 -22L-12 6M0 -22L12 6M-18 -36H18"/></g>
+<text class="t bad death" x="200" y="62" data-ltr>OnDeath</text>
+<text class="t warn ignored" x="200" y="172">appel ignoré</text>
+<rect class="panel" x="40" y="186" width="320" height="24" rx="12"/><rect class="life" x="40" y="186" width="320" height="24" rx="12"/>
+<text class="big hp" x="200" y="256" data-ltr>100</text>
+</svg>
+<div class="ctl"></div>
+<ol class="cap">
+<li>30 points de dégâts retirent 30 points de vie. Le test vérifie qu'il en reste 70.</li>
+<li>Un dégât négatif ne doit pas soigner : l'appel est ignoré.</li>
+<li>Le soin est plafonné : +1000 ramène à 100, jamais au-dessus.</li>
+<li>À zéro, l'événement de mort part une fois. Un soin ne ressuscite pas le personnage.</li>
+<li data-for="ApplyDamage 30">Vous jouez avec les règles du composant C++, réécrites pour cette page.</li>
+<li data-for="Heal 50">Le soin s'arrête à 100, et n'a aucun effet sur un mort.</li>
+<li data-for="ApplyDamage 999">La vie ne passe jamais sous zéro.</li>
+</ol>
+<div class="try"><span>À vous :</span><button type="button" data-step="0" data-option="ApplyDamage 30">Dégâts 30</button><button type="button" data-step="0" data-option="Heal 50">Soin 50</button><button type="button" data-step="0" data-option="ApplyDamage 999">Dégâts 999</button><button type="button" data-step="0" data-option="Reset 0">Recommencer</button></div>
+<a class="mp4" href="/assets/anim/health-{lang}.mp4" download>Télécharger la vidéo</a>
+</figure>

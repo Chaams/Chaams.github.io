@@ -53,7 +53,7 @@ def translate(html, lang, table, used):
             stack.pop()
         elif token.startswith("<") and not token.startswith("<!"):
             name = re.match(r"<(\w+)", token)[1]
-            if name not in VOID:
+            if name not in VOID and not token.endswith("/>"):
                 stack.append(token)
             token = re.sub(r'((?:aria-label|alt)=")([^"]+)', lambda m: m[1] + lookup(m[2]), token)
             if 'name="description"' in token:
@@ -101,9 +101,11 @@ def main():
     table, used = strings(), {IN_SCRIPT}
     for source, route in PAGES.items():
         html = (HERE / source).read_text(encoding="utf-8")
+        html = re.sub(r"<!--anim (\w+)-->\n", lambda m: (HERE / "anim" / f"{m[1]}.html").read_text(encoding="utf-8"), html)
         for lang, (prefix, _) in LANGS.items():
             page = translate(html, lang, table, used)
             page = page.replace("<!--langs-->", switch(route, lang)).replace("<!--alternates-->\n", head(route, lang))
+            page = page.replace("{lang}", lang)
             target = ROOT / f"{prefix}{route}index.html".lstrip("/")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(page, encoding="utf-8", newline="\n")
