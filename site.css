@@ -224,3 +224,65 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .film :is(.play,.try,.mp4){display:none}.film .ctl{margin-top:34px}.film .cap{font-size:34px;line-height:1.4;margin-top:8px}.film.live .cap li{transition:none}
 @media (max-width:600px){.anim svg{width:calc(100% + 20px);margin-inline:-10px}.anim text{font-size:15px}}
 [dir=rtl] .anim text.t{direction:rtl}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg);transition:opacity .5s,visibility .5s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .mark{font:600 3rem/1 var(--serif);color:var(--accent);letter-spacing:-.04em}
+.loader-bar{width:150px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.loader-bar i{display:block;width:40%;height:100%;background:var(--accent);animation:loadbar 1s ease-in-out infinite}
+@keyframes loadbar{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+html:not(.js) #loader{display:none}
+
+/* HERO 3D */
+.hero3d{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.hero3d.ready{opacity:1}.hero3d.faint.ready{opacity:.35}
+.hero3d canvas{display:block;width:100%!important;height:100%!important}
+.hero>.wrap{z-index:1}
+.hero .term{backdrop-filter:blur(6px);background:color-mix(in srgb,var(--card) 82%,transparent)}
+[dir=rtl] .hero3d{transform:scaleX(-1)}
+
+/* MARQUEE */
+.marquee{overflow:hidden;border-top:1px solid var(--line);padding:16px 0;background:var(--bg2)}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:marquee 40s linear infinite;font:500 .85rem var(--mono);color:var(--muted);white-space:nowrap}
+.marquee .track span::before{content:"✦";color:var(--accent);margin-inline-end:44px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* NUMBERED SECTIONS */
+.label.sec{display:inline-flex;gap:10px;align-items:center}
+.label.sec b{font-weight:500;color:var(--accent);padding:2px 8px;border:1px solid var(--accent);border-radius:6px;letter-spacing:0}
+
+/* FILTERS */
+[hidden]{display:none!important}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.filters button{font:500 .88rem var(--sans);color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--text);border-color:var(--accent)}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.filters sup{font:.7rem var(--mono);margin-inline-start:5px}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;margin-top:44px}
+.col{font-size:1.1rem;margin-bottom:16px}
+.edu{padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-bottom:12px;transition:.25s}
+.edu:hover{border-color:var(--accent)}
+.edu .when{display:block;font-size:.75rem;color:var(--accent);margin-bottom:6px}
+.edu b{font-weight:500;line-height:1.45;display:block}
+.langlist,.diamond{list-style:none}
+.langlist li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.langlist small{color:var(--muted);font-size:.9rem}
+.diamond li{position:relative;padding:8px 0;padding-inline-start:24px}
+.diamond li::before{content:"◆";position:absolute;inset-inline-start:0;top:10px;font-size:.75rem;color:var(--accent)}
+
+/* CONTACT CARDS */
+.cards-contact{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;text-align:start}
+.cards-contact a{display:flex;gap:14px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);transition:.25s;min-width:0}
+.cards-contact a:hover{border-color:var(--accent);transform:translateY(-3px)}
+.cards-contact svg{width:26px;height:26px;flex:none;color:var(--accent)}
+.cards-contact span{min-width:0}
+.cards-contact small{display:block;color:var(--muted);font-size:.78rem}
+.cards-contact b{display:block;font-weight:500;font-size:.9rem;overflow-wrap:anywhere}
+.where{margin-top:24px;color:var(--muted);font-size:.85rem;display:inline-flex;gap:10px;align-items:center}
+.dot-ok{width:8px;height:8px;border-radius:50%;background:var(--pass)}
+@media (max-width:900px){.edu-grid{grid-template-columns:1fr}.cards-contact{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.cards-contact{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#loader{display:none}.marquee .track{animation:none}}

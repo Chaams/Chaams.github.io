@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
+<div id="loader" aria-hidden="true"><span class="mark" data-ltr>MCD</span><span class="label">جارٍ تحميل الموقع</span><span class="loader-bar"><i></i></span></div>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 
 <header>
@@ -28,6 +29,7 @@
       <li><a href="#projects">المشاريع</a></li>
       <li><a href="/ar/studio/">الاستوديو</a></li>
       <li><a href="#journey">المسيرة</a></li>
+      <li><a href="#education">التكوين</a></li>
       <li><a href="#contact">تواصل</a></li>
     </ul>
     <div class="tools">
@@ -41,6 +43,7 @@
 <main id="main">
 <!-- HERO -->
 <section class="hero" id="top">
+  <div class="hero3d" id="hero3d" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <span class="status mono"><b></b> تونس · متاح للعمل عن بُعد وللانتقال</span>
@@ -76,6 +79,11 @@
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true" data-ltr><div class="track">
+  <span>BuyAnyAutoPart</span><span>UPTOTEST</span><span>Inspark</span><span>Hewlett-Packard</span><span>Bell Canada</span><span>ESPRIT</span><span>ISET Radès</span><span>PSM I</span><span>ISTQB CTFL</span><span>Playwright</span><span>LangGraph</span><span>MCP</span><span>k6</span><span>Kafka</span><span>Unreal Engine</span><span>Blender</span>
+  <span>BuyAnyAutoPart</span><span>UPTOTEST</span><span>Inspark</span><span>Hewlett-Packard</span><span>Bell Canada</span><span>ESPRIT</span><span>ISET Radès</span><span>PSM I</span><span>ISTQB CTFL</span><span>Playwright</span><span>LangGraph</span><span>MCP</span><span>k6</span><span>Kafka</span><span>Unreal Engine</span><span>Blender</span>
+</div></div>
+
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap about">
@@ -83,6 +91,7 @@
       <div class="photo"><img src="/photo.jpg" alt="صورة Mohamed Chamseddine Douici" width="800" height="1000" loading="lazy"></div>
     </div>
     <div class="rv">
+      <span class="label sec rv"><b>01</b> نبذة</span>
       <h2 class="rv">من الدعم التقني إلى اختبار البرمجيات، ثم إلى <em>الذكاء الاصطناعي التوليدي</em>.</h2>
       <p>بعد الدعم التقني في HP وBell Canada، أعمل في اختبار البرمجيات منذ 2021. في مشاريعي أختبر أيضًا أنظمة غير حتمية (روبوتات محادثة وRAG ووكلاء) ببيانات مرجعية ومعايير للصلة والاستناد إلى المصادر والهلوسة والأمان، مع التحقق من عدم تراجع الأوامر النصية والنماذج داخل CI/CD.</p>
       <p>بنيت نظام RAG للأسئلة والأجوبة بالعربية (Gemini وSupabase وNetlify وOCR واستيعاب الوثائق) ومصنّف رسائل يعتمد على واجهة Anthropic. اللغات: العربية (اللغة الأم)، الفرنسية (بطلاقة)، الإنجليزية (مستوى مهني).</p>
@@ -98,6 +107,7 @@
 <!-- SKILLS -->
 <section id="skills">
   <div class="wrap">
+    <span class="label sec rv"><b>02</b> المهارات</span>
     <h2 class="rv">من هندسة الأنظمة إلى <em>محرك الألعاب</em>، مطلب واحد: أن يصمد.</h2>
     <p class="lead rv">كل مجال أدناه «حزمة»: نطاق وأدوات ونتائج.</p>
     <div class="grid3">
@@ -117,14 +127,22 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="wrap">
+    <span class="label sec rv"><b>03</b> المشاريع</span>
     <h2 class="rv">شيفرة <em>تختبر</em> الشيفرة.</h2>
     <p class="lead rv">سبعة مشاريع، منها Qistas (قسطاس)، أداة مفتوحة المصدر تُقيَّم في CI بمُحكِّم LLM حقيقي. في كل مستودع ملف README واختبارات وخط CI.</p>
+    <div class="filters rv" id="filters" role="group" aria-label="تصفية المشاريع">
+      <button type="button" data-f="all" aria-pressed="true">الكل<sup></sup></button>
+      <button type="button" data-f="ia" aria-pressed="false">الذكاء الاصطناعي والوكلاء<sup></sup></button>
+      <button type="button" data-f="qa" aria-pressed="false">الجودة والاختبار<sup></sup></button>
+      <button type="button" data-f="3d" aria-pressed="false">الألعاب وثلاثي الأبعاد<sup></sup></button>
+      <button type="button" data-f="data" aria-pressed="false">البيانات<sup></sup></button>
+    </div>
 
-    <article class="proj rv">
+    <article class="proj rv" data-track="ia" data-item>
       <div><span class="n">المشروع 01 · جودة الذكاء الاصطناعي · مفتوح المصدر</span><h3>قسطاس، بوابة الجودة لروبوتات المحادثة العربية</h3><p>أداة سطر أوامر وGitHub Action مفتوحتا المصدر تقيّمان روبوت محادثة عربيًا عند كل طلب دمج: اللهجة (الخليجية والمصرية والمغاربية والفصحى)، والأمانة للوثائق، وتسرّب البيانات المحلية (الهوية الإماراتية، وIBAN السعودي والإماراتي، وCIN)، والحقن بالعربية وبالعربيزي. مُحكِّم LLM (Claude أو Gemini أو OpenAI) وقواعد حتمية؛ وثغرة أمنية واحدة توقف الطلب.</p><p>عرض حقيقي في CI: على روبوت تجريبي، كشف قسطاس مستوى لغويًا خاطئًا ثم رفضًا مفقودًا؛ وبعد التصحيح ارتفعت درجة اللهجة من 0.64 إلى 0.96.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>LLM-as-judge</span><span>GitHub Actions</span><span>العربية</span><span>Red-teaming</span></div><a class="more" data-repo="qistas" href="#" target="_blank" rel="noopener">المستودع ↗</a> &nbsp; <a class="more" href="https://github.com/Chaams/qistas/pull/2" target="_blank" rel="noopener">العرض في CI ↗</a></div>
       <figure class="vid"><video src="/assets/qistas-vendredi.mp4" poster="/assets/qistas-poster.jpg" controls preload="none" playsinline aria-label="فيديو تعريفي بقسطاس، دقيقة واحدة"></video><figcaption>الفكرة في دقيقة · سيناريو توضيحي ومصرف خيالي</figcaption></figure>
     </article>
-    <article class="proj rv">
+    <article class="proj rv" data-track="ia" data-item>
       <div><span class="n">المشروع 02 · الوكلاء</span><h3>نظام متعدد الوكلاء LangGraph + MCP</h3><p>مخطِّط ومولِّد ومنفِّذ ومحلِّل ينسّقها رسم LangGraph، مع موافقة بشرية قبل التنفيذ. الأدوات متاحة عبر خادم MCP يمكن استخدامه من Claude أو من بيئة تطوير.</p><div class="tags" style="margin-bottom:18px"><span>LangGraph</span><span>MCP</span><span>Python</span><span>pytest</span></div><a class="more" data-repo="multi-agent-langgraph-mcp" href="#" target="_blank" rel="noopener">المستودع ↗</a></div>
       <div class="side">
 <figure class="anim" data-anim="agents" data-repo-name="multi-agent-langgraph-mcp">
@@ -160,7 +178,7 @@ g.add_edge(START, <span class="s">"planner"</span>)  <span class="c"># ... -> an
 <span class="k">return</span> g.compile(interrupt_before=[<span class="s">"runner"</span>])
 <span class="p">✔ human review before execution</span></div></div>
     </article>
-<article class="proj rv">
+<article class="proj rv" data-track="qa" data-item>
       <div><span class="n">المشروع 03 · أتمتة الاختبار</span><h3>إطار اختبار: E2E وAPI وKafka والأداء</h3><p>يختبر الإطار تطبيقه الخاص: E2E على ثلاثة متصفحات، وإمكانية الوصول WCAG A/AA، وعقود API، والأمان (المصادقة وIDOR وmass assignment)، وتدفقات Kafka، وحِمل k6 بعتبات محددة، داخل GitHub Actions. حدّ معروف: اختبار إمكانية الوصول متجاوَز على Firefox.</p><div class="tags" style="margin-bottom:18px"><span>Playwright</span><span>TypeScript</span><span>Kafka</span><span>k6</span><span>GitHub Actions</span></div><a class="more" data-repo="qa-automation-framework" href="#" target="_blank" rel="noopener">المستودع ↗</a></div>
       <div class="side">
 <figure class="anim" data-anim="kafka" data-repo-name="qa-automation-framework">
@@ -189,7 +207,7 @@ g.add_edge(START, <span class="s">"planner"</span>)  <span class="c"># ... -> an
 <span class="s">'http_req_duration{name:create_order}'</span>:
   [<span class="s">'p(95)&lt;200'</span>, <span class="s">'p(99)&lt;500'</span>]</div></div>
     </article>
-<article class="proj rv">
+<article class="proj rv" data-track="3d" data-item>
       <div><span class="n">المشروع 04 · UNREAL ENGINE</span><h3>برمجة اللعب في Unreal Engine واختبارات مؤتمتة</h3><p>مكوّن صحة بلغة C++&lrm; (ضرر وعلاج وموت وحدث) يُستخدم من Blueprints، مع اختبارات أتمتة Unreal وسكربت تشغيل من سطر الأوامر لـ CI.</p><div class="tags" style="margin-bottom:18px"><span>Unreal Engine</span><span>C++&lrm;</span><span>Automation Tests</span></div><a class="more" data-repo="unreal-gameplay-automation" href="#" target="_blank" rel="noopener">المستودع ↗</a></div>
       <div class="side">
 <figure class="anim" data-anim="health" data-repo-name="unreal-gameplay-automation">
@@ -222,7 +240,7 @@ Health-&gt;ApplyDamage(<span class="p">999.f</span>);
 TestTrue(<span class="s">"the character is dead"</span>, Health-&gt;IsDead());</div></div>
     </article>
 
-    <article class="proj rv">
+    <article class="proj rv" data-track="qa" data-item>
       <div><span class="n">المشروع 05 · قرار الإصدار</span><h3>قرار GO أو <span style="white-space:nowrap">NO-GO</span> مع الأدلة</h3><p>قرار إصدار مستخلص من تقارير JUnit والمتطلبات والعيوب المفتوحة في GitHub Issues. المتطلب الذي لا ينجح له اختبار لا يُعدّ أخضر، ولا النتيجة القديمة، ولكل استثناء اسم وتاريخ انتهاء.</p><p>جُرّب على تقرير CI من إطار الاختبار الخاص بي: كل الاختبارات المنفَّذة ناجحة، والجواب <span style="white-space:nowrap">NO-GO</span>. اختبارات Kafka تعمل في مهمة أخرى لا تصدّر تقريرها، فلا شيء فيه يثبت الفوترة.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>JUnit</span><span>GitHub Action</span><span>التتبع</span></div><a class="more" data-repo="release-readiness-gate" href="#" target="_blank" rel="noopener">المستودع ↗</a></div>
       <div class="side">
 <figure class="anim" data-anim="gate" data-repo-name="release-readiness-gate">
@@ -255,7 +273,7 @@ TestTrue(<span class="s">"the character is dead"</span>, Health-&gt;IsDead());</
 <span style="color:var(--fail)">BLOCKS</span>  REQ-INVOICE  no passing test proves it
 <span class="s">risk</span>    REQ-A11Y     1 skipped test(s)</div></div>
     </article>
-    <article class="proj rv">
+    <article class="proj rv" data-track="qa" data-item>
       <div><span class="n">المشروع 06 · انتقاء الاختبارات</span><h3>تشغيل الاختبارات المناسبة وقياس المخاطرة</h3><p>تربط الأداة كل دالة Python بالاختبارات التي تنفّذها، ثم لا تشغّل إلا ما يمسّه التعديل. وحين يكون الأثر غير مؤكد (إعدادات أو ثابت أو fixture مشتركة) تشغّل كل شيء.</p><p>للتأكد من أنها لا تنسى شيئًا، أحقن الأخطاء واحدًا واحدًا. على قسطاس (118 اختبارًا) تكشف الحزمة الكاملة 40 من 60 على Windows و38 من 60 في CI على Linux. ولا يفوّت الانتقاء أيًّا منها مع تشغيل 15% من الاختبارات في المتوسط. يشرح README الفرق بين الجهازين وحدود العينة الصغيرة.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>pytest</span><span>coverage.py</span><span>AST</span><span>Mutation testing</span></div><a class="more" data-repo="test-impact-analysis" href="#" target="_blank" rel="noopener">المستودع ↗</a></div>
       <div class="side">
 <figure class="anim" data-anim="tests" data-repo-name="test-impact-analysis">
@@ -289,7 +307,7 @@ missed by selection <span class="p">       0       0</span>
 average tests run   <span class="p">  15.2%  15.2%</span>
 <span class="c"># Qistas, commit 7d16025, 118 tests</span></div></div>
     </article>
-    <article class="proj rv">
+    <article class="proj rv" data-track="data" data-item>
       <div><span class="n">المشروع 07 · البيانات السريرية</span><h3>فحوص إدخال البيانات للدراسات السريرية</h3><p>نموذج موصوف بـ YAML، وملف CSV، وقائمة الاستفسارات التي تُعاد إلى المركز: النوع والحدود والتواريخ والقواعد بين الحقول والتكرار. تُسجَّل كل مراجعة في سجل متسلسل بـ SHA-256 يكشف أي سطر عُدّل أو حُذف من الوسط.</p><p>نموذج أولي على بيانات اصطناعية: 121 سطرًا و11 خطأ وُضعت عمدًا، وُجدت كلها بلا إنذار كاذب. لم يُستخدم قط في دراسة حقيقية، وليس نظامًا معتمدًا.</p><div class="tags" style="margin-bottom:18px"><span>Python</span><span>جودة البيانات</span><span>سجل التدقيق</span></div><a class="more" data-repo="clinical-edit-checks" href="#" target="_blank" rel="noopener">المستودع ↗</a></div>
       <div class="side">
 <figure class="anim" data-anim="clinical" data-repo-name="clinical-edit-checks">
@@ -324,24 +342,24 @@ rules:
 121 records, 11 queries (queries.csv)</div></div>
     </article>
 
-    <h3 class="subhead rv">سلسلة إنتاج الألعاب وأدوات 3D</h3>
-    <p class="lead rv">سلسلة كاملة تُدار عبر MCP: النحت والنمذجة (ZBrush وBlender و3ds Max وMaya)، والتحقق الآلي، والاستيراد إلى Unreal Engine. كلمة «فعلي» تعني ما نُفّذ بالبرنامج الحقيقي.</p>
-    <p class="rv" style="margin-top:18px"><a class="btn" href="/ar/studio/">زُر الاستوديو: Blender وComfyUI وفحص الفيديو ←</a></p>
-    <div class="grid3">
-      <article class="suite rv"><header><span>MCP</span><span class="ok">● 11 اختبارًا</span></header><h3>مدقّق الأصول ثلاثية الأبعاد</h3><p>نواة مشتركة: تسمية Unreal، وميزانية المثلثات، وUV، والخامات، والمقياس. مستقلة عن أي برنامج.</p><div class="tags"><span>Python</span><span>قواعد العمل</span><span>CLI</span></div><a class="more" data-repo="game-asset-validator" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
-      <article class="suite rv"><header><span>MCP</span><span class="ok">● Blender 4.1 فعلي</span></header><h3>MCP · Blender</h3><p>يولّد عناصر جاهزة للمحرك (UV والمقياس وFBX)، ويفحص ملفات .blend ويتحقق منها.</p><div class="tags"><span>Blender</span><span>MCP</span><span>bpy</span></div><a class="more" data-repo="blender-mcp-pipeline" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
-      <article class="suite rv"><header><span>MCP</span><span class="ok">● Unreal 5.4 فعلي</span></header><h3>MCP · Unreal Engine</h3><p>يستورد ملفات FBX ويسرد الأصول ويشغّل اختبارات الأتمتة، والمحرّر بلا واجهة.</p><div class="tags"><span>Unreal 5.4</span><span>MCP</span><span>Python</span></div><a class="more" data-repo="unreal-mcp-bridge" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
-      <article class="suite rv"><header><span>MCP</span><span class="part">● 3ds Max فعلي · Maya غير مختبَر</span></header><h3>MCP · Maya & 3ds Max</h3><p>فحص وتحقق وتصدير FBX على دفعات، مع تحويل الوحدات إلى أمتار.</p><div class="tags"><span>3ds Max</span><span>Maya</span><span>pymxs</span></div><a class="more" data-repo="maya-3dsmax-mcp-bridge" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
-      <article class="suite rv"><header><span>MCP</span><span class="part">● 13 اختبارًا · ZBrush غير مختبَر</span></header><h3>MCP · ZBrush</h3><p>يحلّل ملفات OBJ لكل SubTool ويخطّط لتقليل المضلعات حسب الميزانية، أو لإعادة بناء الشبكة.</p><div class="tags"><span>ZBrush</span><span>OBJ</span><span>تقليل المضلعات</span></div><a class="more" data-repo="zbrush-mcp-bridge" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
-      <article class="suite rv"><header><span>MCP</span><span class="ok">● فعلي من البداية إلى النهاية</span></header><h3>منسّق LangGraph</h3><p>من الطلب إلى Blender ثم التحقق ثم التصحيح الآلي ثم Unreal، بالتخاطب مع الخوادم عبر MCP.</p><div class="tags"><span>LangGraph</span><span>MCP</span><span>من البداية إلى النهاية</span></div><a class="more" data-repo="ai-gamedev-orchestrator" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
+    <h3 class="subhead rv" data-track="3d">سلسلة إنتاج الألعاب وأدوات 3D</h3>
+    <p class="lead rv" data-track="3d">سلسلة كاملة تُدار عبر MCP: النحت والنمذجة (ZBrush وBlender و3ds Max وMaya)، والتحقق الآلي، والاستيراد إلى Unreal Engine. كلمة «فعلي» تعني ما نُفّذ بالبرنامج الحقيقي.</p>
+    <p class="rv" data-track="3d" style="margin-top:18px"><a class="btn" href="/ar/studio/">زُر الاستوديو: Blender وComfyUI وفحص الفيديو ←</a></p>
+    <div class="grid3" data-track="3d">
+      <article class="suite rv" data-track="3d" data-item><header><span>MCP</span><span class="ok">● 11 اختبارًا</span></header><h3>مدقّق الأصول ثلاثية الأبعاد</h3><p>نواة مشتركة: تسمية Unreal، وميزانية المثلثات، وUV، والخامات، والمقياس. مستقلة عن أي برنامج.</p><div class="tags"><span>Python</span><span>قواعد العمل</span><span>CLI</span></div><a class="more" data-repo="game-asset-validator" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
+      <article class="suite rv" data-track="3d" data-item><header><span>MCP</span><span class="ok">● Blender 4.1 فعلي</span></header><h3>MCP · Blender</h3><p>يولّد عناصر جاهزة للمحرك (UV والمقياس وFBX)، ويفحص ملفات .blend ويتحقق منها.</p><div class="tags"><span>Blender</span><span>MCP</span><span>bpy</span></div><a class="more" data-repo="blender-mcp-pipeline" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
+      <article class="suite rv" data-track="3d" data-item><header><span>MCP</span><span class="ok">● Unreal 5.4 فعلي</span></header><h3>MCP · Unreal Engine</h3><p>يستورد ملفات FBX ويسرد الأصول ويشغّل اختبارات الأتمتة، والمحرّر بلا واجهة.</p><div class="tags"><span>Unreal 5.4</span><span>MCP</span><span>Python</span></div><a class="more" data-repo="unreal-mcp-bridge" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
+      <article class="suite rv" data-track="3d" data-item><header><span>MCP</span><span class="part">● 3ds Max فعلي · Maya غير مختبَر</span></header><h3>MCP · Maya & 3ds Max</h3><p>فحص وتحقق وتصدير FBX على دفعات، مع تحويل الوحدات إلى أمتار.</p><div class="tags"><span>3ds Max</span><span>Maya</span><span>pymxs</span></div><a class="more" data-repo="maya-3dsmax-mcp-bridge" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
+      <article class="suite rv" data-track="3d" data-item><header><span>MCP</span><span class="part">● 13 اختبارًا · ZBrush غير مختبَر</span></header><h3>MCP · ZBrush</h3><p>يحلّل ملفات OBJ لكل SubTool ويخطّط لتقليل المضلعات حسب الميزانية، أو لإعادة بناء الشبكة.</p><div class="tags"><span>ZBrush</span><span>OBJ</span><span>تقليل المضلعات</span></div><a class="more" data-repo="zbrush-mcp-bridge" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
+      <article class="suite rv" data-track="3d" data-item><header><span>MCP</span><span class="ok">● فعلي من البداية إلى النهاية</span></header><h3>منسّق LangGraph</h3><p>من الطلب إلى Blender ثم التحقق ثم التصحيح الآلي ثم Unreal، بالتخاطب مع الخوادم عبر MCP.</p><div class="tags"><span>LangGraph</span><span>MCP</span><span>من البداية إلى النهاية</span></div><a class="more" data-repo="ai-gamedev-orchestrator" href="#" target="_blank" rel="noopener">المستودع ↗</a></article>
       </div>
 
-    <h3 class="subhead rv">الأرشيف</h3>
-    <p class="lead rv">ثلاث محاولات أولى، ويستمر عملها في قسطاس.</p>
-    <ul class="archive rv">
-      <li><span>2026</span><a data-repo="rag-eval-bench" href="#" target="_blank" rel="noopener">rag-eval-bench ↗</a><small>تقييم إجابات RAG</small></li>
-      <li><span>2026</span><a data-repo="llmops-eval-pipeline" href="#" target="_blank" rel="noopener">llmops-eval-pipeline ↗</a><small>مقارنة بمرجع في CI</small></li>
-      <li><span>2026</span><a data-repo="llm-guardrails-redteam" href="#" target="_blank" rel="noopener">llm-guardrails-redteam ↗</a><small>ضوابط حماية ومجموعة هجمات</small></li>
+    <h3 class="subhead rv" data-track="ia">الأرشيف</h3>
+    <p class="lead rv" data-track="ia">ثلاث محاولات أولى، ويستمر عملها في قسطاس.</p>
+    <ul class="archive rv" data-track="ia">
+      <li data-track="ia" data-item><span>2026</span><a data-repo="rag-eval-bench" href="#" target="_blank" rel="noopener">rag-eval-bench ↗</a><small>تقييم إجابات RAG</small></li>
+      <li data-track="ia" data-item><span>2026</span><a data-repo="llmops-eval-pipeline" href="#" target="_blank" rel="noopener">llmops-eval-pipeline ↗</a><small>مقارنة بمرجع في CI</small></li>
+      <li data-track="ia" data-item><span>2026</span><a data-repo="llm-guardrails-redteam" href="#" target="_blank" rel="noopener">llm-guardrails-redteam ↗</a><small>ضوابط حماية ومجموعة هجمات</small></li>
     </ul>
   </div>
 </section>
@@ -349,6 +367,7 @@ rules:
 <!-- JOURNEY -->
 <section id="journey">
   <div class="wrap">
+    <span class="label sec rv"><b>04</b> المسيرة</span>
     <h2 class="rv">حيث <em>تعلّمت</em> وأنجزت.</h2>
     <div class="tl">
       <article class="rv"><span class="when">أبريل — سبتمبر 2026 · بالتوازي</span><h3>أتمتة الاختبار وسير عمل الذكاء الاصطناعي · مشاريع مستقلة</h3><p>بنى أتمتة متعددة الوكلاء لتسريع دورة اختبار الويب وAPI: أوامر نصية منظمة تحوّل المواصفات إلى سيناريوهات BDD (Gherkin)، وتوليد سكربتات E2E، والمساعدة في تشخيص إخفاقات الانحدار. Python وPlaywright (ومنه Playwright MCP) وn8n وClaude Code.</p></article>
@@ -357,7 +376,36 @@ rules:
       <article class="rv"><span class="when">مايو 2023 — سبتمبر 2025</span><h3>QA Automation Engineer · UPTOTEST (تونس)</h3><p>نظام B2B SaaS للإدارة التجارية والمالية. رفع تغطية المتطلبات إلى 92%، وخفض كثافة العيوب في الإنتاج بنسبة 38%، واختبارات حِمل قبل كل إقفال مالي (تقليص زمن الإقفال 35%)، وتوجيه 4 مهندسي اختبار مبتدئين.</p></article>
       <article class="rv"><span class="when">فبراير 2021 — مايو 2023</span><h3>QA Engineer، الأتمتة والتحقق الوظيفي · Inspark (تونس)</h3><p>تطبيقات ERP ومالية لحسابات كبرى. خطط اختبار وأكثر من 600 حالة اختبار مؤتمتة، وتقليص التحقق من الإقفال الشهري بنسبة 50%، وفحص البيانات بـ SQL.</p></article>
       <article class="rv"><span class="when">سبتمبر 2014 — يناير 2021</span><h3>دعم تقني للمؤسسات · Hewlett-Packard (HP) وBell Canada (تونس)</h3><p>تشخيص وحل عن بُعد (المستويان 1 و2)، وتصنيف الحوادث وتصعيدها (ITIL)، وتحليل السجلات والأسباب الجذرية، وأدلة تشغيل وقاعدة معرفة. الالتزام باتفاقيات SLA بنسبة 98.5%.</p></article>
-      <article class="rv"><span class="when">التكوين</span><h3>برنامج متخصص في هندسة الذكاء الاصطناعي وأنظمة الجودة (AI QA) — ESPRIT، تونس</h3><h3>إجازة في الإعلامية التطبيقية (هندسة البرمجيات) — ISET Radès، تونس</h3><p>الشهادات: Professional Scrum Master (PSM I) · ISTQB Foundation Level (CTFL)، قيد الإنجاز.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <span class="label sec rv"><b>05</b> التكوين</span>
+    <h2 class="rv">التكوين، <em>اللغات</em> والشهادات.</h2>
+    <div class="edu-grid">
+      <div class="rv">
+        <h3 class="col">الشهادات الجامعية</h3>
+        <article class="edu"><span class="when mono" data-ltr>ESPRIT</span><b>برنامج متخصص في هندسة الذكاء الاصطناعي وأنظمة الجودة (AI QA) — ESPRIT، تونس</b></article>
+        <article class="edu"><span class="when mono" data-ltr>ISET</span><b>إجازة في الإعلامية التطبيقية (هندسة البرمجيات) — ISET Radès، تونس</b></article>
+      </div>
+      <div class="rv">
+        <h3 class="col">اللغات</h3>
+        <ul class="langlist">
+          <li><span>العربية</span><small>اللغة الأم</small></li>
+          <li><span>الفرنسية</span><small>بطلاقة</small></li>
+          <li><span>الإنجليزية</span><small>مستوى مهني</small></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h3 class="col">الشهادات المهنية</h3>
+        <ul class="diamond">
+          <li>Professional Scrum Master (PSM I)</li>
+          <li>ISTQB Foundation Level (CTFL)، قيد الإنجاز</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -365,13 +413,16 @@ rules:
 <!-- CONTACT -->
 <section id="contact" class="contact">
   <div class="wrap rv">
+    <span class="label sec"><b>06</b> تواصل</span>
     <h2>منتج تريد <em>تأمينه</em>؟ لنتحدث.</h2>
     <p class="lead" style="margin-inline:auto">الرد خلال 24 ساعة. متاح للعمل عن بُعد وللانتقال. مهام حرة أو عقد دائم أو حديث عن الذكاء الاصطناعي التوليدي وجودة البرمجيات.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:douici.chamsdin@gmail.com">✉ douici.chamsdin@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/chamsdin/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" data-gh href="https://github.com/Chaams" target="_blank" rel="noopener">GitHub ↗</a>
+    <div class="cards-contact">
+      <a href="mailto:douici.chamsdin@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>البريد الإلكتروني</small><b data-ltr>douici.chamsdin@gmail.com</b></span></a>
+      <a href="https://www.linkedin.com/in/chamsdin/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.48-2.2 3.02v5.82h-4v-11Z"/></svg><span><small>LinkedIn</small><b data-ltr>linkedin.com/in/chamsdin</b></span></a>
+      <a data-gh href="https://github.com/Chaams" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><span><small>GitHub</small><b data-ltr>github.com/Chaams</b></span></a>
+      <a href="/ar/studio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg><span><small>الاستوديو</small><b>Blender, ComfyUI</b></span></a>
     </div>
+    <p class="where mono"><span class="dot-ok"></span>تونس · متاح للعمل عن بُعد وللانتقال</p>
   </div>
 </section>
 </main>
@@ -379,6 +430,7 @@ rules:
 <footer><div class="wrap"><span>© <span id="y"></span> Mohamed Chamseddine Douici</span><span>صُنع يدويًا · 0 framework · كله أخضر ✔</span></div></footer>
 
 <script src="/assets/anim.js" defer></script>
+<script type="module" src="/assets/hero3d.js"></script>
 <script>
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -425,6 +477,21 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv').forEach(el=>io.observe(el));
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}}),{threshold:.6});
 $$('[data-n]').forEach(el=>io2.observe(el));
+
+/* loader */
+addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('done'),reduce?0:450));
+setTimeout(()=>$('#loader').classList.add('done'),3000);
+
+/* project filters */
+const items=$$('#projects [data-item]');
+$$('#filters button').forEach(b=>{
+  const f=b.dataset.f;
+  $('sup',b).textContent=f==='all'?items.length:items.filter(i=>i.dataset.track===f).length;
+  b.onclick=()=>{
+    $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $$('#projects [data-track]').forEach(el=>{el.hidden=f!=='all'&&el.dataset.track!==f;if(!el.hidden)el.classList.add('in')});
+  };
+});
 
 /* active link */
 const secs=$$('main section[id]'),links=$$('#links a');

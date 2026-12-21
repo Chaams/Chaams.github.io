@@ -191,13 +191,10 @@ Diagnostic et résolution à distance (niveaux 1 et 2), qualification et escalad
 Formation ¦ Education ¦ التكوين
 Programme spécialisé en Ingénierie de l'IA &amp; Systèmes Qualité (AI QA) — ESPRIT, Tunisie ¦ Specialised programme in AI Engineering &amp; Quality Systems (AI QA) — ESPRIT, Tunisia ¦ برنامج متخصص في هندسة الذكاء الاصطناعي وأنظمة الجودة (AI QA) — ESPRIT، تونس
 Licence en Informatique Appliquée (Génie logiciel) — ISET Radès, Tunisie ¦ Bachelor's degree (Licence) in Applied Computer Science (Software Engineering) — ISET Radès, Tunisia ¦ إجازة في الإعلامية التطبيقية (هندسة البرمجيات) — ISET Radès، تونس
-Certifications : Professional Scrum Master (PSM I) · ISTQB Foundation Level (CTFL), en cours. ¦ Certifications: Professional Scrum Master (PSM I) · ISTQB Foundation Level (CTFL), in progress. ¦ الشهادات: Professional Scrum Master (PSM I) · ISTQB Foundation Level (CTFL)، قيد الإنجاز.
 Un produit à ¦ A product to ¦ منتج تريد
 sécuriser ¦ secure ¦ تأمينه
 ? Parlons-en. ¦ ⌫? Let's talk. ¦ ⌫؟ لنتحدث.
 Réponse sous 24 h. Ouvert au remote et à la relocalisation. Missions freelance, CDI ou échange sur l'IA générative et la qualité logicielle. ¦ Reply within 24 hours. Open to remote and relocation. Freelance work, permanent roles, or a chat about generative AI and software quality. ¦ الرد خلال 24 ساعة. متاح للعمل عن بُعد وللانتقال. مهام حرة أو عقد دائم أو حديث عن الذكاء الاصطناعي التوليدي وجودة البرمجيات.
-LinkedIn ↗
-GitHub ↗
 Construit à la main · 0 framework · 100% vert ✔ ¦ Built by hand · 0 framework · 100% green ✔ ¦ صُنع يدويًا · 0 framework · كله أخضر ✔
 
 # --- studio
@@ -404,3 +401,31 @@ Le nom est corrigé tout seul, Blender régénère, la validation passe. Trois t
 Unreal importe le modèle. Exécution réelle : 64 s, deux tentatives, Blender 4.1 et Unreal 5.4. ¦ Unreal imports the model. Real run: 64 s, two attempts, Blender 4.1 and Unreal 5.4. ¦ يستورد Unreal المجسم. تنفيذ فعلي: 64 ثانية، محاولتان، Blender 4.1 وUnreal 5.4.
 Un excès de triangles ne se corrige pas en renommant : le modèle est rejeté et n'arrive jamais dans Unreal. ¦ Too many triangles cannot be fixed by renaming: the model is rejected and never reaches Unreal. ¦ كثرة المثلثات لا تُصلَح بتغيير الاسم: يُرفض المجسم ولا يصل إلى Unreal أبدًا.
 Trop de triangles ¦ Too many triangles ¦ مثلثات كثيرة
+
+# --- redesign: loader, filters, education, contact cards
+MCD
+Chargement du portfolio ¦ Loading portfolio ¦ جارٍ تحميل الموقع
+Filtrer les projets ¦ Filter projects ¦ تصفية المشاريع
+Tous ¦ All ¦ الكل
+IA &amp; agents ¦ AI &amp; agents ¦ الذكاء الاصطناعي والوكلاء
+QA &amp; tests ¦ QA &amp; testing ¦ الجودة والاختبار
+Jeu &amp; 3D ¦ Games &amp; 3D ¦ الألعاب وثلاثي الأبعاد
+Données ¦ Data ¦ البيانات
+Formation, ¦ Education, ¦ التكوين،
+langues ¦ languages ¦ اللغات
+et certifications. ¦ and certifications. ¦ ⌫ والشهادات.
+Diplômes ¦ Degrees ¦ الشهادات الجامعية
+Langues ¦ Languages ¦ اللغات
+Certifications ¦ Certifications ¦ الشهادات المهنية
+Arabe ¦ Arabic ¦ العربية
+natif ¦ native ¦ اللغة الأم
+Français ¦ French ¦ الفرنسية
+courant ¦ fluent ¦ بطلاقة
+Anglais ¦ English ¦ الإنجليزية
+professionnel ¦ professional ¦ مستوى مهني
+Professional Scrum Master (PSM I)
+ISTQB Foundation Level (CTFL), en cours ¦ ISTQB Foundation Level (CTFL), in progress ¦ ISTQB Foundation Level (CTFL)، قيد الإنجاز
+E-mail ¦ Email ¦ البريد الإلكتروني
+LinkedIn
+GitHub
+Blender, ComfyUI
